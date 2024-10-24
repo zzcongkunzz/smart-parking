@@ -1,37 +1,29 @@
-
 import './App.css';
-import LoginAndRegisterLayout from "./Layout/LoginAndRegisterLayout/LoginAndRegisterLayout";
-import Login from "./Pages/Login/Login";
-import LoginLayout from "./Layout/LoginLayout/LoginLayout";
-import Staff from "./Pages/Staff/Staff";
-import CustomerHome from "./Pages/CustomerHome/CustomerHome";
-import {Chip} from "@mui/material";
-import LoginAdminLayout from "./Layout/LoginAdminLayout/LoginAdminLayout";
-import UserManagement from "./Pages/UserManagement/UserManagement";
+import {Route, Routes} from "react-router-dom";
+import {adminRouter, customerRouter, publicRouter, staffRouter} from "./Routes";
 
 function App() {
-  return (<>
-      <LoginAndRegisterLayout
-          title="Đăng Nhập"
-      >
-          <Login></Login>
-      </LoginAndRegisterLayout>
-      {/*<LoginLayout*/}
-      {/*    title="Quản lý xe vào ra"*/}
-      {/*>*/}
-      {/*      <Staff></Staff>*/}
-      {/*</LoginLayout>*/}
-    {/*<LoginLayout*/}
-    {/*    title="Trang Chủ"*/}
-    {/*>*/}
-    {/*  <CustomerHome></CustomerHome>*/}
-    {/*</LoginLayout>*/}
-    {/*<LoginAdminLayout*/}
-    {/*  title={'Quản lý tài khoản'}*/}
-    {/*>*/}
-    {/*  <UserManagement></UserManagement>*/}
-    {/*</LoginAdminLayout>*/}
-  </> );
+    const renderRoutes = (routes) => {
+        return routes.map((route, index) => (
+            <Route key={index} path={route.path} element={route.element}/>
+        ));
+    };
+
+    return (<>
+        <Routes>
+            {/* Public Routes */}
+            {renderRoutes(publicRouter)}
+
+            {/* Admin Routes */}
+            {renderRoutes(adminRouter)}
+
+            {/* Staff Routes */}
+            {renderRoutes(staffRouter)}
+
+            {/* Customer Routes */}
+            {renderRoutes(customerRouter)}
+        </Routes>
+    </>);
 
 
 }
