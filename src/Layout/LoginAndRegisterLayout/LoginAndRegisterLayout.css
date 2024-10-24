@@ -1,0 +1,24 @@
+.las-main-container {
+    min-height: 648px;
+    background-color: rgb(46,51,73);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.las-main-background{
+    margin: 0 auto;
+    min-height: 600px;
+    width: 80%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.las-main-mid-logo{
+    max-width: calc(100% - 300px) ;
+    height: auto;
+    max-height: 314px;
+}
+.las-main-formBox{
+    margin-left: 60px;
+}

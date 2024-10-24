@@ -1,0 +1,42 @@
+.las-header-container {
+    /*max-width: 1200px;*/
+    margin: 0 auto;
+    display: flex;
+    /*justify-content: flex-start;*/
+    align-items: center;
+}
+.las-header-navBar {
+    height: 84px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    justify-content: space-between;
+}
+
+.las-header-Logo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.las-header-info {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: column;
+}
+.las-header-info-item{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+}
+.las-header-logo {
+    height: 42px;
+}
+
+.las-header-title {
+    color: #222;
+    font-size: 1.5rem;
+    margin-left: 10px;
+}
