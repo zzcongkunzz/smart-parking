@@ -1,6 +1,11 @@
 import './Header.css'
 import {Avatar, Menu, MenuItem, Typography} from "@mui/material";
 import React from "react";
+import {useSelector} from "react-redux";
+import {ROLE_ADMIN, ROLE_CUSTOMER, ROLE_STAFF} from "../../constants/roles";
+import {Route, useNavigate} from "react-router-dom";
+import {adminRouter, customerRouter, publicRouter, staffRouter} from "../../Routes";
+import {adminMenuItem, customerMenuItem, publicMenuItem, staffMenuItem} from "../../constants/MenuItem";
 
 function stringToColor(string) {
     let hash = 0;
@@ -35,13 +40,38 @@ function stringAvatar(name) {
 
 
 export default function Header({title}) {
+    const navigate= useNavigate();
+
     const [anchorEl, setAnchorEl] = React.useState(null);
     const open = Boolean(anchorEl);
+
+    const ACCESS_TOKEN = useSelector((state) => state.storeReducer.ACCESS_TOKEN);
+    const ROLE = useSelector((state) => state.storeReducer.ROLES);
+    const admin = ROLE_ADMIN == ROLE;
+    const staff = ROLE_STAFF == ROLE;
+    const customer = ROLE_CUSTOMER == ROLE;
+    const userInformation = useSelector((state) => state.storeReducer.user);
+
     const handleClick = (event) => {
         setAnchorEl(event.currentTarget);
     };
     const handleClose = () => {
         setAnchorEl(null);
+    };
+
+    const renderMenuItem = (menuItem) => {
+        return menuItem.map((item, index) => (
+            <MenuItem
+                onClick={() => {
+                    navigate(item.url)
+                    handleClose();
+                }}
+            >{item.title}</MenuItem>
+        ));
+    };
+
+    const formatCurrency = (amount) => {
+        return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
     };
 
     return (<>
@@ -55,39 +85,52 @@ export default function Header({title}) {
                             {title}
                         </Typography>
                     </div>
-                    {/*<div className="las-header-info">*/}
-                    {/*    <div className="las-header-info-item">*/}
-                    {/*        <Typography variant="h6" align={"center"} sx={{marginRight: "10px"}}>*/}
-                    {/*            Đặng Thành Công*/}
-                    {/*        </Typography>*/}
-                    {/*        <Avatar {...stringAvatar('Đặng Thành Công')}*/}
-                    {/*                aria-controls={open ? 'basic-menu' : undefined}*/}
-                    {/*                aria-haspopup="true"*/}
-                    {/*                aria-expanded={open ? 'true' : undefined}*/}
-                    {/*                onClick={handleClick}*/}
-                    {/*        />*/}
-                    {/*        <Menu*/}
-                    {/*            id="basic-menu"*/}
-                    {/*            anchorEl={anchorEl}*/}
-                    {/*            open={open}*/}
-                    {/*            MenuListProps={{*/}
-                    {/*                'aria-labelledby': 'basic-button',*/}
-                    {/*            }}*/}
-                    {/*            onClose={handleClose}*/}
 
-                    {/*        >*/}
-                    {/*            <MenuItem onClick={handleClose}>Thông tin tài khoản</MenuItem>*/}
-                    {/*            <MenuItem onClick={handleClose}>Nạp tiền vào tài khoản</MenuItem>*/}
-                    {/*            <MenuItem onClick={handleClose}>Lịch sử giao dịch</MenuItem>*/}
-                    {/*            <MenuItem onClick={handleClose}>Đăng xuất</MenuItem>*/}
-                    {/*        </Menu>*/}
-                    {/*    </div>*/}
-                    {/*    /!*<div className="las-header-info-item">*!/*/}
-                    {/*    /!*    <Typography variant="h6" align={"center"} sx={{marginRight: "20px"}}>*!/*/}
-                    {/*    /!*        Số dư: 10.000.000đ*!/*/}
-                    {/*    /!*    </Typography>*!/*/}
-                    {/*    /!*</div>*!/*/}
-                    {/*</div>*/}
+                    {ACCESS_TOKEN &&
+                        <div className="las-header-info">
+                            <div className="las-header-info-item">
+                                <Typography variant="h6" align={"center"} sx={{marginRight: "10px"}}>
+                                    {userInformation.fullName}
+                                </Typography>
+                                <Avatar {...stringAvatar(`${userInformation.fullName}`)}
+                                        aria-controls={open ? 'basic-menu' : undefined}
+                                        aria-haspopup="true"
+                                        aria-expanded={open ? 'true' : undefined}
+                                        onClick={handleClick}
+                                />
+                                <Menu
+                                    id="basic-menu"
+                                    anchorEl={anchorEl}
+                                    open={open}
+                                    MenuListProps={{
+                                        'aria-labelledby': 'basic-button',
+                                    }}
+                                    onClose={handleClose}
+
+                                >
+                                    {/* Public Routes */}
+                                    {renderMenuItem(publicMenuItem)}
+
+                                    {/* Admin Routes */}
+                                    {admin && renderMenuItem(adminMenuItem)}
+
+                                    {/* Staff Routes */}
+                                    {staff && renderMenuItem(staffMenuItem)}
+
+                                    {/* Customer Routes */}
+                                    {customer && renderMenuItem(customerMenuItem)}
+
+                                </Menu>
+                            </div>
+                            {customer &&
+                                <div className="las-header-info-item">
+                                    <Typography variant="h6" align={"center"} sx={{marginRight: "20px"}}>
+                                        Số dư: {formatCurrency(userInformation.balance)}
+                                    </Typography>
+                                </div>
+                            }
+                        </div>
+                    }
                 </nav>
             </header>
         </>

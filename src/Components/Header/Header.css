@@ -1,3 +1,10 @@
+.las-header{
+    position: sticky;
+    top: 0; /* Đảm bảo header dính ở đầu */
+    z-index: 1000; /* Đảm bảo header nằm trên các phần tử khác */
+    background-color: white; /* Hoặc màu nền khác để tách biệt với nội dung bên dưới */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
 .las-header-container {
     /*max-width: 1200px;*/
     margin: 0 auto;

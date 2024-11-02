@@ -5,6 +5,9 @@ import LoginAdminLayout from "../Layout/LoginAdminLayout/LoginAdminLayout";
 import LoginLayout from "../Layout/LoginLayout/LoginLayout";
 import Staff from "../Pages/Staff/Staff";
 import CustomerHome from "../Pages/CustomerHome/CustomerHome";
+import LogOut from "../Pages/LogOut/LogOut";
+import Register from "../Pages/Register/Register";
+import ForgotPassword from "../Pages/ForgotPassword/ForgotPassword";
 
 
 const publicRouter = [
@@ -20,9 +23,29 @@ const publicRouter = [
     },
     {
         path: '/register',
-        // element: (() => (
-        //     <PageRegister></PageRegister>
-        // ))()
+        element: (() => (
+            <LoginAndRegisterLayout
+                title="Đăng Kí Tài Khoản"
+            >
+                <Register></Register>
+            </LoginAndRegisterLayout>
+        ))()
+    },
+    {
+        path: '/forgotPassword',
+        element: (() => (
+            <LoginAndRegisterLayout
+                title="Quên mật khẩu"
+            >
+                <ForgotPassword></ForgotPassword>
+            </LoginAndRegisterLayout>
+        ))()
+    },
+    {
+        path: '/logOut',
+        element: (() => (
+            <LogOut></LogOut>
+        ))()
     },
 ];
 

@@ -1,10 +1,12 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import ForgotPassword from "../../Pages/ForgotPassword/ForgotPassword";
 
 
 const baseQuery = fetchBaseQuery({ baseUrl: "" });
 
 // const localhost = "192.168.1.9";
-const localhost = "172.20.10.5";
+// const localhost = "192.168.78.1";
+const baseUrl = `http://localhost:5117`;
 const baseQueryWithReauth = async (args, api, extraOptions) => {
     let result = await baseQuery(args, api, extraOptions);
     // console.log("custom", result);
@@ -18,33 +20,30 @@ const baseQueryWithReauth = async (args, api, extraOptions) => {
 };
 
 export const smartParkingApi = createApi({
-    // baseQuery: axiosBaseQuery({
-    //     baseUrl: '',
-    // }),
     baseQuery: baseQueryWithReauth,
     // tagTypes: ['Post'],
     endpoints: (build) => ({
         login: build.mutation({
-            query: ({ phoneNumber, password }) => {
-                console.log("phoneNumber", phoneNumber)
+            query: ({ userName, password }) => {
+                console.log("phoneNumber", userName)
                 console.log("password", password)
                 return {
-                    url: `http://${localhost}:8099/adm/api/auth/login`,
+                    url: `${baseUrl}/api/authentication/login`,
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
                     },
                     body: {
-                        phoneNumber: phoneNumber,
+                        userName: userName,
                         password: password,
                     },
                 };
             },
         }),
         register: build.mutation({
-            query: ({ fullName, phoneNumber, password, email }) => {
+            query: ({ fullName, userName, email, password }) => {
                 return {
-                    url: `http://${localhost}:8099/adm/api/user`,
+                    url: `${baseUrl}/api/authentication/register`,
                     method: "POST",
                     headers: {
                         accept: "application/json",
@@ -52,10 +51,23 @@ export const smartParkingApi = createApi({
                     },
                     body: {
                         fullName,
-                        phoneNumber,
-                        password,
+                        userName,
                         email,
+                        password,
                     },
+                };
+            },
+        }),
+        forgotPassword: build.mutation({
+            query: ({  email }) => {
+                return {
+                    url: `${baseUrl}/api/user/forgotPassword`,
+                    method: "POST",
+                    headers: {
+                        accept: "*/*",
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify(email),
                 };
             },
         }),
@@ -63,7 +75,7 @@ export const smartParkingApi = createApi({
             query: ({ user }) => {
                 // console.log("UserUpdate", user);
                 return {
-                    url: `http://${localhost}:8099/adm/api/user`,
+                    url: `${baseUrl}/adm/api/user`,
                     method: "PUT",
                     headers: {
                         accept: "application/json",
@@ -82,4 +94,5 @@ export const smartParkingApi = createApi({
 export const {
     useLoginMutation,
     useRegisterMutation,
+    useForgotPasswordMutation,
 } = smartParkingApi;

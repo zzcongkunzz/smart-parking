@@ -1,10 +1,10 @@
 import {
     createSlice,
 } from "@reduxjs/toolkit";
-import {initReducer, initStoreReducer} from "./initStoreReducer";
+import {initReducer, } from "./initStoreReducer";
 import {json} from "react-router-dom";
 
-let store = {};
+let store;
 const itm = localStorage.getItem("store");
 if (!!itm) {
     // Nếu dùng mã hóa
@@ -22,7 +22,24 @@ export const storeSlice = createSlice({
     name: 'store',
     initialState: (store ?? initReducer),
     reducers: {
-
+        login: {
+            reducer: (state, action) => {
+                // console.log("state", state);
+                state.ACCESS_TOKEN = action.payload.token;
+                state.EXPIRES_AT = action.payload.expiresAt;
+                state.REFRESH_TOKEN = action.payload.refreshToken;
+                state.ROLES = action.payload.roles[0];
+                state.user = action.payload.userInformation;
+                // console.log(current(state));
+            }
+        },
+        logout: {
+            reducer: (state, action) => {
+                // console.log("state", state);
+                Object.assign(state, initReducer);
+                // console.log(current(state));
+            }
+        },
     },
     extraReducers: (builder) => {
         builder
