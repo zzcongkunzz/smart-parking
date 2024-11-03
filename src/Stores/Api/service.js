@@ -61,7 +61,7 @@ export const smartParkingApi = createApi({
         forgotPassword: build.mutation({
             query: ({  email }) => {
                 return {
-                    url: `${baseUrl}/api/user/forgotPassword`,
+                    url: `${baseUrl}/api/authentication/forgotPassword`,
                     method: "POST",
                     headers: {
                         accept: "*/*",
@@ -71,18 +71,60 @@ export const smartParkingApi = createApi({
                 };
             },
         }),
+        getUser: build.mutation({
+            query: ({ id}) => {
+                return {
+                    url: `${baseUrl}/api/user/getUser/${id}`,
+                    method: "GET",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                };
+            },
+        }),
+        addUser: build.mutation({
+            query: ({ user }) => {
+                // console.log("UserUpdate", user);
+                return {
+                    url: `${baseUrl}/api/user/addUser`,
+                    method: "POST",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: user,
+                };
+            },
+        }),
         updateUser: build.mutation({
             query: ({ user }) => {
                 // console.log("UserUpdate", user);
                 return {
-                    url: `${baseUrl}/adm/api/user`,
+                    url: `${baseUrl}/api/user/updateUser`,
                     method: "PUT",
                     headers: {
                         accept: "application/json",
                         "Content-Type": "application/json",
                     },
+                    body: user,
+                };
+            },
+        }),
+        changePassword: build.mutation({
+            query: ({ userId, currentPassword, newPassword}) => {
+                // console.log("UserUpdate", user);
+                return {
+                    url: `${baseUrl}/api/user/changePassword`,
+                    method: "POST",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
                     body: {
-                        users: user,
+                        userId: userId,
+                        currentPassword: currentPassword,
+                        newPassword: newPassword,
                     },
                 };
             },
@@ -95,4 +137,8 @@ export const {
     useLoginMutation,
     useRegisterMutation,
     useForgotPasswordMutation,
+    useGetUserMutation,
+    useUpdateUserMutation,
+    useAddUserMutation,
+    useChangePasswordMutation,
 } = smartParkingApi;

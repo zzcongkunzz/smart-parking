@@ -3,8 +3,7 @@ import {Avatar, Menu, MenuItem, Typography} from "@mui/material";
 import React from "react";
 import {useSelector} from "react-redux";
 import {ROLE_ADMIN, ROLE_CUSTOMER, ROLE_STAFF} from "../../constants/roles";
-import {Route, useNavigate} from "react-router-dom";
-import {adminRouter, customerRouter, publicRouter, staffRouter} from "../../Routes";
+import {useNavigate} from "react-router-dom";
 import {adminMenuItem, customerMenuItem, publicMenuItem, staffMenuItem} from "../../constants/MenuItem";
 
 function stringToColor(string) {
@@ -40,7 +39,7 @@ function stringAvatar(name) {
 
 
 export default function Header({title}) {
-    const navigate= useNavigate();
+    const navigate = useNavigate();
 
     const [anchorEl, setAnchorEl] = React.useState(null);
     const open = Boolean(anchorEl);
@@ -60,18 +59,24 @@ export default function Header({title}) {
     };
 
     const renderMenuItem = (menuItem) => {
-        return menuItem.map((item, index) => (
-            <MenuItem
+        return menuItem.map((item, index) => {
+            let url = item.url;
+            if (url === '/user/myUserId') {
+                url = `/user/${userInformation.id}`
+            }
+
+            return <MenuItem
                 onClick={() => {
-                    navigate(item.url)
+                    navigate(url)
                     handleClose();
                 }}
+                key={index}
             >{item.title}</MenuItem>
-        ));
+        });
     };
 
     const formatCurrency = (amount) => {
-        return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
+        return new Intl.NumberFormat('vi-VN', {style: 'currency', currency: 'VND'}).format(amount);
     };
 
     return (<>

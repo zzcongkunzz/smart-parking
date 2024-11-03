@@ -8,6 +8,8 @@ import CustomerHome from "../Pages/CustomerHome/CustomerHome";
 import LogOut from "../Pages/LogOut/LogOut";
 import Register from "../Pages/Register/Register";
 import ForgotPassword from "../Pages/ForgotPassword/ForgotPassword";
+import UserEdit from "../Pages/UserManagement/UserEdit/UserEdit";
+import ChangePassword from "../Pages/ChangePassword/ChangePassword";
 
 
 const publicRouter = [
@@ -60,6 +62,26 @@ const adminRouter = [
             </LoginAdminLayout>
         ))()
     },
+    {
+        path: '/user/:id',
+        element: (() => (
+            <LoginAdminLayout
+                title={'Thông tin tài khoản'}
+            >
+                <UserEdit></UserEdit>
+            </LoginAdminLayout>
+        ))()
+    },
+    {
+        path: '/user/changePassword',
+        element: (() => (
+            <LoginAdminLayout
+                title={'Thay đổi mật khẩu'}
+            >
+                <ChangePassword></ChangePassword>
+            </LoginAdminLayout>
+        ))()
+    },
 ];
 
 const staffRouter = [
@@ -73,6 +95,26 @@ const staffRouter = [
             </LoginLayout>
         ))()
     },
+    {
+        path: '/user/:id',
+        element: (() => (
+            <LoginLayout
+                title="Thông tin tài khoản"
+            >
+                <UserEdit></UserEdit>
+            </LoginLayout>
+        ))()
+    },
+    {
+        path: '/user/changePassword',
+        element: (() => (
+            <LoginLayout
+                title={'Thay đổi mật khẩu'}
+            >
+                <ChangePassword></ChangePassword>
+            </LoginLayout>
+        ))()
+    },
 ];
 
 const customerRouter = [
@@ -83,6 +125,26 @@ const customerRouter = [
                 title="Trang Chủ"
             >
                 <CustomerHome></CustomerHome>
+            </LoginLayout>
+        ))()
+    },
+    {
+        path: '/user/:id',
+        element: (() => (
+            <LoginLayout
+                title="Thông tin tài khoản"
+            >
+                <UserEdit></UserEdit>
+            </LoginLayout>
+        ))()
+    },
+    {
+        path: '/user/changePassword',
+        element: (() => (
+            <LoginLayout
+                title={'Thay đổi mật khẩu'}
+            >
+                <ChangePassword></ChangePassword>
             </LoginLayout>
         ))()
     },

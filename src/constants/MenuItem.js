@@ -1,13 +1,13 @@
-
+import {useSelector} from "react-redux";
 
 const publicMenuItem = [
     {
         title: "Thông tin tài khoản",
-        url: "/login"
+        url: `/user/myUserId`,
     },
     {
-        title: "Quên mật khẩu",
-        url: "*"
+        title: "Đổi mật khẩu",
+        url: "/user/changePassword"
     },
     {
         title: "Đăng xuất",
