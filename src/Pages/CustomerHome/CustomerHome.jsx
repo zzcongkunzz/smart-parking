@@ -100,10 +100,10 @@ export default function CustomerHome() {
                         <Button
                             variant="contained"
                             size="medium"
-                            sx={{marginTop: '30px', backgroundColor: 'rgb(71,76,95)'}}
-                            style={{backgroundColor: 'rgb(124,124,133)'}}
-                            // onClick={}
+                            sx={{marginTop: '30px'}}
+                            style={{backgroundColor: 'rgba(45,48,50,0.7)'}}
                             disabled
+                            // onClick={}
                         >
                             Thông tin chỗ đỗ
                         </Button>

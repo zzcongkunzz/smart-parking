@@ -10,6 +10,7 @@ import Register from "../Pages/Register/Register";
 import ForgotPassword from "../Pages/ForgotPassword/ForgotPassword";
 import UserEdit from "../Pages/UserManagement/UserEdit/UserEdit";
 import ChangePassword from "../Pages/ChangePassword/ChangePassword";
+import TopUpAccount from "../Pages/TopUpAccount/TopUpAccount";
 
 
 const publicRouter = [
@@ -145,6 +146,16 @@ const customerRouter = [
                 title={'Thay đổi mật khẩu'}
             >
                 <ChangePassword></ChangePassword>
+            </LoginLayout>
+        ))()
+    },
+    {
+        path: '/user/topUpAccount',
+        element: (() => (
+            <LoginLayout
+                title={'Nạp tiền vào tài khoản'}
+            >
+                <TopUpAccount></TopUpAccount>
             </LoginLayout>
         ))()
     },

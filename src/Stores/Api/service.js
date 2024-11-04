@@ -129,7 +129,31 @@ export const smartParkingApi = createApi({
                 };
             },
         }),
-
+        pay: build.mutation({
+            query: ({ userId, amount}) => {
+                // console.log("UserUpdate", user);
+                return {
+                    url: `${baseUrl}/api/user/pay`,
+                    method: "POST",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: {
+                        userId: userId,
+                        amount: amount,
+                    },
+                };
+            },
+        }),
+        paymentCallBack: build.mutation({
+            query: ({ queryString}) => {
+                return {
+                    url: `${baseUrl}/api/user/paymentCallBack${queryString}`,
+                    method: "GET",
+                };
+            },
+        }),
     }),
 });
 
@@ -141,4 +165,6 @@ export const {
     useUpdateUserMutation,
     useAddUserMutation,
     useChangePasswordMutation,
+    usePayMutation,
+    usePaymentCallBackMutation,
 } = smartParkingApi;

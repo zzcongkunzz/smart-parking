@@ -26,7 +26,7 @@ const staffMenuItem = [
 const customerMenuItem = [
     {
         title: "Nạp tiền vào tài khoản",
-        url: "*"
+        url: "/user/topUpAccount"
     },
     {
         title: "Lịch sử giao dịch",

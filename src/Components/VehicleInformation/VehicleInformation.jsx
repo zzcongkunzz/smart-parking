@@ -70,6 +70,8 @@ export default function VehicleInformation(props) {
                     size="medium"
                     sx={{marginTop: '30px'}}
                     // onClick={}
+                    style={{backgroundColor: 'rgba(45,48,50,0.7)'}}
+                    disabled
                 >
                     Sửa thông tin xe
                 </Button>
@@ -78,6 +80,8 @@ export default function VehicleInformation(props) {
                     size="medium"
                     sx={{marginTop: '30px'}}
                     // onClick={}
+                    style={{backgroundColor: 'rgba(45,48,50,0.7)'}}
+                    disabled
                 >
                     Xóa xe
                 </Button>

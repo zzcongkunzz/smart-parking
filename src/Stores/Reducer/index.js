@@ -40,6 +40,13 @@ export const storeSlice = createSlice({
                 // console.log(current(state));
             }
         },
+        paymentSuccess: {
+            reducer: (state, action) => {
+                // console.log("state", state);
+                state.user.balance = action.payload;
+                // console.log(current(state));
+            }
+        }
     },
     extraReducers: (builder) => {
         builder

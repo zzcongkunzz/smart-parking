@@ -104,7 +104,7 @@ export default function ChangePassword() {
             <form onSubmit={formik.handleSubmit} style={{ width: '100%', maxWidth: '500px' }}>
                 <TextField
                     fullWidth
-                    variant="outlined"
+                    variant="filled"
                     margin="normal"
                     label="Mật khẩu hiện tại"
                     name="currentPassword"
@@ -117,7 +117,7 @@ export default function ChangePassword() {
                 />
                 <TextField
                     fullWidth
-                    variant="outlined"
+                    variant="filled"
                     margin="normal"
                     label="Mật khẩu mới"
                     name="newPassword"
@@ -130,7 +130,7 @@ export default function ChangePassword() {
                 />
                 <TextField
                     fullWidth
-                    variant="outlined"
+                    variant="filled"
                     margin="normal"
                     label="Xác nhận mật khẩu mới"
                     name="confirmNewPassword"
