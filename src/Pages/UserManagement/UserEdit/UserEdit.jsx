@@ -7,6 +7,7 @@ import {useAddUserMutation, useGetUserMutation, useUpdateUserMutation} from "../
 import React, {useEffect} from "react";
 import {useNavigate, useParams} from "react-router-dom";
 import {ROLE_ADMIN} from "../../../constants/roles";
+import {formatCurrency} from "../../../constants/format";
 
 export default function UserEdit() {
     const dispatch = useDispatch();
@@ -208,11 +209,6 @@ export default function UserEdit() {
 
         setNotification({...notification, openNotification: false});
     }
-
-    // Hàm định dạng số thành tiền tệ Việt Nam
-    const formatCurrency = (value) => {
-        return new Intl.NumberFormat('vi-VN', {style: 'currency', currency: 'VND'}).format(value);
-    };
 
     // Hàm xử lý khi người dùng nhập
     const handleBalanceChange = (event) => {

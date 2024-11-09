@@ -1,15 +1,16 @@
 import Grid from "@mui/material/Grid2";
 import React from "react";
-import {Button, Chip, Typography} from "@mui/material";
+import {Box, Button, Chip, Typography} from "@mui/material";
 
 export default function VehicleInformation(props) {
     return (<>
-        <Grid size={6}
+        <Box
               sx={{
                   backgroundColor: 'white',
                   borderRadius: '10px',
                   padding: '10px',
-                  // height: '230px',
+                  width: '49%',
+                  minWidth: '585px',
               }}
         >
             <Grid container>
@@ -102,6 +103,6 @@ export default function VehicleInformation(props) {
                     Thông tin chỗ đỗ
                 </Button>
             </Grid>
-        </Grid>
+        </Box>
     </>)
 }

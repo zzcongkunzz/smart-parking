@@ -154,17 +154,79 @@ export const smartParkingApi = createApi({
                 };
             },
         }),
+        transactionHistoryCreate: build.mutation({
+            query: ({ transactionHistory }) => {
+                return {
+                    url: `${baseUrl}/api/transaction-history/create`,
+                    method: "POST",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: transactionHistory
+                };
+            },
+        }),
+        transactionHistoryUpdate: build.mutation({
+            query: ({ transactionHistory }) => {
+                return {
+                    url: `${baseUrl}/api/transaction-history/update`,
+                    method: "PUT",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: transactionHistory
+                };
+            },
+        }),
+        transactionHistoryDelete: build.mutation({
+            query: ({ id }) => {
+                return {
+                    url: `${baseUrl}/api/transaction-history/delete/${id}`,
+                    method: "DELETE",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                };
+            },
+        }),
+        transactionHistoryGetQuery: build.mutation({
+            query: ({ parameters }) => {
+                return {
+                    url: `${baseUrl}/api/transaction-history/get-query`,
+                    method: "POST",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: parameters
+                };
+            },
+        }),
     }),
 });
 
 export const {
+    // Authentication
     useLoginMutation,
     useRegisterMutation,
     useForgotPasswordMutation,
+
+    // User
     useGetUserMutation,
     useUpdateUserMutation,
     useAddUserMutation,
     useChangePasswordMutation,
     usePayMutation,
     usePaymentCallBackMutation,
+
+    // TransactionHistory
+    useTransactionHistoryCreateMutation,
+    useTransactionHistoryUpdateMutation,
+    useTransactionHistoryDeleteMutation,
+    useTransactionHistoryGetQueryMutation,
+
+
 } = smartParkingApi;

@@ -30,7 +30,7 @@ const customerMenuItem = [
     },
     {
         title: "Lịch sử giao dịch",
-        url: "*"
+        url: "/user/transactionHistory"
     },
 ];
 

@@ -14,8 +14,8 @@ import {
 } from "@mui/material";
 import {useDispatch, useSelector} from "react-redux";
 import {useNavigate} from "react-router-dom";
-import {usePaymentCallBackMutation, usePayMutation} from "../../Stores/Api/service";
-import {storeSlice} from "../../Stores/Reducer";
+import {usePaymentCallBackMutation, usePayMutation} from "../../../Stores/Api/service";
+import {storeSlice} from "../../../Stores/Reducer";
 
 export default function TopUpAccount() {
     const dispatch = useDispatch();

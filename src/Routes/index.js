@@ -4,13 +4,14 @@ import UserManagement from "../Pages/UserManagement/UserManagement";
 import LoginAdminLayout from "../Layout/LoginAdminLayout/LoginAdminLayout";
 import LoginLayout from "../Layout/LoginLayout/LoginLayout";
 import Staff from "../Pages/Staff/Staff";
-import CustomerHome from "../Pages/CustomerHome/CustomerHome";
+import CustomerHome from "../Pages/Customer/CustomerHome/CustomerHome";
 import LogOut from "../Pages/LogOut/LogOut";
 import Register from "../Pages/Register/Register";
 import ForgotPassword from "../Pages/ForgotPassword/ForgotPassword";
 import UserEdit from "../Pages/UserManagement/UserEdit/UserEdit";
 import ChangePassword from "../Pages/ChangePassword/ChangePassword";
-import TopUpAccount from "../Pages/TopUpAccount/TopUpAccount";
+import TopUpAccount from "../Pages/Customer/TopUpAccount/TopUpAccount";
+import TransactionHistory from "../Pages/Customer/TransactionHistory/TransactionHistory";
 
 
 const publicRouter = [
@@ -156,6 +157,16 @@ const customerRouter = [
                 title={'Nạp tiền vào tài khoản'}
             >
                 <TopUpAccount></TopUpAccount>
+            </LoginLayout>
+        ))()
+    },
+    {
+        path: '/user/transactionHistory',
+        element: (() => (
+            <LoginLayout
+                title={'Lịch sử giao dịch'}
+            >
+                <TransactionHistory></TransactionHistory>
             </LoginLayout>
         ))()
     },
