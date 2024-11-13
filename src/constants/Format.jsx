@@ -1,11 +1,12 @@
 import {TransactionType} from "./TransactionType";
 import {TransactionStatus} from "./TransactionStatus";
+import {ParkingTicketType} from "./ParkingTicketType";
 
 export const formatCurrency = (value) => {
     return new Intl.NumberFormat('vi-VN', {style: 'currency', currency: 'VND'}).format(value);
 };
 
-export const getTransactionTypeLabel = (transactionTypeValue) => {
+export const getTransactionType = (transactionTypeValue) => {
     const transactionType = Object.values(TransactionType).find(
         (type) => type.value === transactionTypeValue
     );
@@ -19,7 +20,14 @@ export const getTransactionStatus = (transactionStatusValue) => {
     return transactionStatus ? transactionStatus.label : "Không xác định";
 };
 
-export const formatTransactionTime = (transactionTime) => {
+export const getParkingTicketType = (parkingTicketTypeValue) => {
+    const parkingTicketType = Object.values(ParkingTicketType).find(
+        (type) => type.value === parkingTicketTypeValue
+    );
+    return parkingTicketType ? parkingTicketType.label : "Không xác định";
+};
+
+export const formatTime = (transactionTime) => {
     const date = new Date(transactionTime + 'z');
 
     const hours = date.getHours().toString().padStart(2, '0');

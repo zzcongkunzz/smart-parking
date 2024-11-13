@@ -1,6 +1,6 @@
 import Login from "../Pages/Login/Login";
 import LoginAndRegisterLayout from "../Layout/LoginAndRegisterLayout/LoginAndRegisterLayout";
-import UserManagement from "../Pages/UserManagement/UserManagement";
+import UserManagement from "../Pages/Admin/UserManagement/UserManagement";
 import LoginAdminLayout from "../Layout/LoginAdminLayout/LoginAdminLayout";
 import LoginLayout from "../Layout/LoginLayout/LoginLayout";
 import Staff from "../Pages/Staff/Staff";
@@ -8,10 +8,11 @@ import CustomerHome from "../Pages/Customer/CustomerHome/CustomerHome";
 import LogOut from "../Pages/LogOut/LogOut";
 import Register from "../Pages/Register/Register";
 import ForgotPassword from "../Pages/ForgotPassword/ForgotPassword";
-import UserEdit from "../Pages/UserManagement/UserEdit/UserEdit";
+import UserEdit from "../Pages/Admin/UserManagement/UserEdit/UserEdit";
 import ChangePassword from "../Pages/ChangePassword/ChangePassword";
 import TopUpAccount from "../Pages/Customer/TopUpAccount/TopUpAccount";
 import TransactionHistory from "../Pages/Customer/TransactionHistory/TransactionHistory";
+import VehicleEdit from "../Pages/Admin/VehicleManagement/VehicleEdit/VehicleEdit";
 
 
 const publicRouter = [
@@ -81,6 +82,16 @@ const adminRouter = [
                 title={'Thay đổi mật khẩu'}
             >
                 <ChangePassword></ChangePassword>
+            </LoginAdminLayout>
+        ))()
+    },
+    {
+        path: '/Vehicle/:id',
+        element: (() => (
+            <LoginAdminLayout
+                title="Thông tin xe"
+            >
+                <VehicleEdit></VehicleEdit>
             </LoginAdminLayout>
         ))()
     },
@@ -167,6 +178,16 @@ const customerRouter = [
                 title={'Lịch sử giao dịch'}
             >
                 <TransactionHistory></TransactionHistory>
+            </LoginLayout>
+        ))()
+    },
+    {
+        path: '/Vehicle/:id',
+        element: (() => (
+            <LoginLayout
+                title="Thông tin xe"
+            >
+                <VehicleEdit></VehicleEdit>
             </LoginLayout>
         ))()
     },

@@ -5,10 +5,10 @@ import {TransactionType} from "../../../../constants/TransactionType";
 import {TransactionStatus} from "../../../../constants/TransactionStatus";
 import {
     formatCurrency,
-    formatTransactionTime,
+    formatTime,
     getTransactionStatus,
-    getTransactionTypeLabel
-} from "../../../../constants/format";
+    getTransactionType
+} from "../../../../constants/Format";
 import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
 
@@ -33,7 +33,7 @@ export default function TransactionHistoryInfomation({data}) {
                 </Grid>
                 <Grid size={7}>
                     <Typography variant="subtitle1" sx={{}}>
-                        : {getTransactionTypeLabel(data.transactionType)}
+                        : {getTransactionType(data.transactionType)}
                     </Typography>
                 </Grid>
                 <Grid size={2}
@@ -49,7 +49,7 @@ export default function TransactionHistoryInfomation({data}) {
                 </Grid>
                 <Grid size={9}>
                     <Typography variant="subtitle1" sx={{}}>
-                        : {formatTransactionTime(data.transactionTime)}
+                        : {formatTime(data.transactionTime)}
                     </Typography>
                 </Grid>
             </Grid>

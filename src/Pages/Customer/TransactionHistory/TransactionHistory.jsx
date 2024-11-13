@@ -65,7 +65,7 @@ export default function TransactionHistory (){
         >
             <Grid container size={12} display="flex" justifyContent="center" alignItems="center" spacing={2} >
                 {listTransactionHistory.map((transactionHistory, index) => (
-                        <TransactionHistoryInfomation data={transactionHistory} />
+                        <TransactionHistoryInfomation key={'transactionHistory' + index} data={transactionHistory} />
                 ))}
 
             </Grid>

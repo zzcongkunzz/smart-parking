@@ -23,6 +23,7 @@ export const smartParkingApi = createApi({
     baseQuery: baseQueryWithReauth,
     // tagTypes: ['Post'],
     endpoints: (build) => ({
+        // Authentication
         login: build.mutation({
             query: ({ userName, password }) => {
                 console.log("phoneNumber", userName)
@@ -71,6 +72,7 @@ export const smartParkingApi = createApi({
                 };
             },
         }),
+        // User
         getUser: build.mutation({
             query: ({ id}) => {
                 return {
@@ -154,8 +156,9 @@ export const smartParkingApi = createApi({
                 };
             },
         }),
+        // TransactionHistory
         transactionHistoryCreate: build.mutation({
-            query: ({ transactionHistory }) => {
+            query: ({ data }) => {
                 return {
                     url: `${baseUrl}/api/transaction-history/create`,
                     method: "POST",
@@ -163,12 +166,12 @@ export const smartParkingApi = createApi({
                         accept: "application/json",
                         "Content-Type": "application/json",
                     },
-                    body: transactionHistory
+                    body: data
                 };
             },
         }),
         transactionHistoryUpdate: build.mutation({
-            query: ({ transactionHistory }) => {
+            query: ({ data }) => {
                 return {
                     url: `${baseUrl}/api/transaction-history/update`,
                     method: "PUT",
@@ -176,7 +179,7 @@ export const smartParkingApi = createApi({
                         accept: "application/json",
                         "Content-Type": "application/json",
                     },
-                    body: transactionHistory
+                    body: data
                 };
             },
         }),
@@ -205,6 +208,257 @@ export const smartParkingApi = createApi({
                 };
             },
         }),
+        // Vehicle
+        vehicleCreate: build.mutation({
+            query: ({ data }) => {
+                return {
+                    url: `${baseUrl}/api/vehicle/create`,
+                    method: "POST",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: data
+                };
+            },
+        }),
+        vehicleUpdate: build.mutation({
+            query: ({ data }) => {
+                return {
+                    url: `${baseUrl}/api/vehicle/update`,
+                    method: "PUT",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: data
+                };
+            },
+        }),
+        vehicleDelete: build.mutation({
+            query: ({ id }) => {
+                return {
+                    url: `${baseUrl}/api/vehicle/delete/${id}`,
+                    method: "DELETE",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                };
+            },
+        }),
+        vehicleGetQuery: build.mutation({
+            query: ({ parameters }) => {
+                return {
+                    url: `${baseUrl}/api/vehicle/get-query`,
+                    method: "POST",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: parameters
+                };
+            },
+        }),
+        // VehicleType
+        VehicleTypeCreate: build.mutation({
+            query: ({ data }) => {
+                return {
+                    url: `${baseUrl}/api/vehicle-type/create`,
+                    method: "POST",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: data
+                };
+            },
+        }),
+        VehicleTypeUpdate: build.mutation({
+            query: ({ data }) => {
+                return {
+                    url: `${baseUrl}/api/vehicle-type/update`,
+                    method: "PUT",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: data
+                };
+            },
+        }),
+        VehicleTypeDelete: build.mutation({
+            query: ({ id }) => {
+                return {
+                    url: `${baseUrl}/api/vehicle-type/delete/${id}`,
+                    method: "DELETE",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                };
+            },
+        }),
+        VehicleTypeGetQuery: build.mutation({
+            query: ({ parameters }) => {
+                return {
+                    url: `${baseUrl}/api/vehicle-type/get-query`,
+                    method: "POST",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: parameters
+                };
+            },
+        }),
+        // MonthlyTicket
+        monthlyTicketCreate: build.mutation({
+            query: ({ data }) => {
+                return {
+                    url: `${baseUrl}/api/monthly-ticket/create`,
+                    method: "POST",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: data
+                };
+            },
+        }),
+        monthlyTicketUpdate: build.mutation({
+            query: ({ data }) => {
+                return {
+                    url: `${baseUrl}/api/monthly-ticket/update`,
+                    method: "PUT",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: data
+                };
+            },
+        }),
+        monthlyTicketDelete: build.mutation({
+            query: ({ id }) => {
+                return {
+                    url: `${baseUrl}/api/monthly-ticket/delete/${id}`,
+                    method: "DELETE",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                };
+            },
+        }),
+        monthlyTicketGetQuery: build.mutation({
+            query: ({ parameters }) => {
+                return {
+                    url: `${baseUrl}/api/monthly-ticket/get-query`,
+                    method: "POST",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: parameters
+                };
+            },
+        }),
+        getMonthlyTicketOfVehicle:  build.mutation({
+            query: ({ vehicleId }) => {
+                return {
+                    url: `${baseUrl}/api/monthly-ticket/get-monthly-ticket-of-vehicle/${vehicleId}`,
+                    method: "GET",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                };
+            },
+        }),
+
+        // ParkingTicket
+        parkingTicketCreate: build.mutation({
+            query: ({ data }) => {
+                return {
+                    url: `${baseUrl}/api/parking-ticket/create`,
+                    method: "POST",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: data
+                };
+            },
+        }),
+        parkingTicketUpdate: build.mutation({
+            query: ({ data }) => {
+                return {
+                    url: `${baseUrl}/api/parking-ticket/update`,
+                    method: "PUT",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: data
+                };
+            },
+        }),
+        parkingTicketDelete: build.mutation({
+            query: ({ id }) => {
+                return {
+                    url: `${baseUrl}/api/parking-ticket/delete/${id}`,
+                    method: "DELETE",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                };
+            },
+        }),
+        parkingTicketGetQuery: build.mutation({
+            query: ({ parameters }) => {
+                return {
+                    url: `${baseUrl}/api/parking-ticket/get-query`,
+                    method: "POST",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: parameters
+                };
+            },
+        }),
+
+        // VehicleEntryAndExit
+        vehicleEntry: build.mutation({
+            query: ({ licensePlate, vehicleTypeId }) => {
+                return {
+                    url: `${baseUrl}/api/vehicle-entry-and-exit/vehicle-entry`,
+                    method: "POST",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: {
+                        licensePlate,
+                        vehicleTypeId
+                    }
+                };
+            },
+        }),
+        calculateParkingFee: build.mutation({
+            query: ({ parkingTicketId }) => {
+                return {
+                    url: `${baseUrl}/api/vehicle-entry-and-exit/calculate-parking-fee/${parkingTicketId}`,
+                    method: "GET",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                };
+            },
+        }),
     }),
 });
 
@@ -228,5 +482,33 @@ export const {
     useTransactionHistoryDeleteMutation,
     useTransactionHistoryGetQueryMutation,
 
+    // Vehicle
+    useVehicleCreateMutation,
+    useVehicleUpdateMutation,
+    useVehicleDeleteMutation,
+    useVehicleGetQueryMutation,
+
+    // VehicleType
+    useVehicleTypeCreateMutation,
+    useVehicleTypeUpdateMutation,
+    useVehicleTypeDeleteMutation,
+    useVehicleTypeGetQueryMutation,
+
+    // MonthlyTicket
+    useMonthlyTicketCreateMutation,
+    useMonthlyTicketUpdateMutation,
+    useMonthlyTicketDeleteMutation,
+    useMonthlyTicketGetQueryMutation,
+    useGetMonthlyTicketOfVehicleMutation,
+
+    // ParkingTicket
+    useParkingTicketCreateMutation,
+    useParkingTicketUpdateMutation,
+    useParkingTicketDeleteMutation,
+    useParkingTicketGetQueryMutation,
+
+    // VehicleEntryAndExit
+    useVehicleEntryMutation,
+    useCalculateParkingFeeMutation,
 
 } = smartParkingApi;

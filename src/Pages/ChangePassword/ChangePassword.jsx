@@ -70,7 +70,7 @@ export default function ChangePassword() {
                 });
 
                 setTimeout(() => {
-                    navigate('/logOut'); // Thay '/trang-muc-tieu' thành trang bạn muốn chuyển đến
+                    navigate('/logOut');
                 }, 1000);
 
             })
