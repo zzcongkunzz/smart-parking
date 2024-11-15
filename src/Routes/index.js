@@ -13,6 +13,7 @@ import ChangePassword from "../Pages/ChangePassword/ChangePassword";
 import TopUpAccount from "../Pages/Customer/TopUpAccount/TopUpAccount";
 import TransactionHistory from "../Pages/Customer/TransactionHistory/TransactionHistory";
 import VehicleEdit from "../Pages/Admin/VehicleManagement/VehicleEdit/VehicleEdit";
+import StaffParkingFee from "../Pages/Staff/StaffParkingFee/StaffParkingFee";
 
 
 const publicRouter = [
@@ -125,6 +126,16 @@ const staffRouter = [
                 title={'Thay đổi mật khẩu'}
             >
                 <ChangePassword></ChangePassword>
+            </LoginLayout>
+        ))()
+    },
+    {
+        path: '/user/topUpAccount',
+        element: (() => (
+            <LoginLayout
+                title={'Thanh toán phí gửi xe'}
+            >
+                <StaffParkingFee></StaffParkingFee>
             </LoginLayout>
         ))()
     },

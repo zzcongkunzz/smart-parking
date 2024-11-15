@@ -1,6 +1,7 @@
 import {TransactionType} from "./TransactionType";
 import {TransactionStatus} from "./TransactionStatus";
 import {ParkingTicketType} from "./ParkingTicketType";
+import {PaymentMethod} from "./PaymentMethod";
 
 export const formatCurrency = (value) => {
     return new Intl.NumberFormat('vi-VN', {style: 'currency', currency: 'VND'}).format(value);
@@ -25,6 +26,13 @@ export const getParkingTicketType = (parkingTicketTypeValue) => {
         (type) => type.value === parkingTicketTypeValue
     );
     return parkingTicketType ? parkingTicketType.label : "Không xác định";
+};
+
+export const getPaymentMethodType = (paymentMethodTypeValue) => {
+    const paymentMethodType = Object.values(PaymentMethod).find(
+        (type) => type.value === paymentMethodTypeValue
+    );
+    return paymentMethodType ? paymentMethodType.label : "Không xác định";
 };
 
 export const formatTime = (transactionTime) => {

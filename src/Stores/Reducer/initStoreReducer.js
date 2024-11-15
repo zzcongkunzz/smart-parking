@@ -4,5 +4,5 @@ export const initReducer = {
     REFRESH_TOKEN: "",
     ROLES: "",
     user: null,
-
+    licensePlateParkingHistory: "",
 };

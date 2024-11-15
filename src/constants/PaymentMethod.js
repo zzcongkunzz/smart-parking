@@ -10,5 +10,9 @@ export const PaymentMethod = Object.freeze({
     OTHER_PAYMENT: {
         value: 2,
         label: "Các loại thanh toán khác"
+    },
+    PROCESSING_OTHER_PAYMENT: {
+        value: 3,
+        label: "Đang xử lý thanh toán"
     }
 });

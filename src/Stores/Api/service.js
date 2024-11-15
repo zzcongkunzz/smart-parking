@@ -416,6 +416,18 @@ export const smartParkingApi = createApi({
                 };
             },
         }),
+        parkingTicketDeleteByLicensePlate: build.mutation({
+            query: ({ licensePlate }) => {
+                return {
+                    url: `${baseUrl}/api/parking-ticket/delete-by-license-plate/${licensePlate}`,
+                    method: "DELETE",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                };
+            },
+        }),
         parkingTicketGetQuery: build.mutation({
             query: ({ parameters }) => {
                 return {
@@ -431,10 +443,41 @@ export const smartParkingApi = createApi({
         }),
 
         // VehicleEntryAndExit
+        licensePlateDetector: build.mutation({
+            query: ({ image }) => {
+                const formData = new FormData();
+                formData.append('image', image); // 'image' là tên field mà API yêu cầu
+
+                return {
+                    url: `${baseUrl}/api/vehicle-entry-and-exit/license-plate-detector`,
+                    method: 'POST',
+                    headers: {
+                        accept: '*/*', // Sử dụng */* vì có thể API không yêu cầu application/json
+                    },
+                    body: formData,
+                };
+            },
+        }),
         vehicleEntry: build.mutation({
             query: ({ licensePlate, vehicleTypeId }) => {
                 return {
                     url: `${baseUrl}/api/vehicle-entry-and-exit/vehicle-entry`,
+                    method: "POST",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: {
+                        licensePlate,
+                        vehicleTypeId
+                    }
+                };
+            },
+        }),
+        vehicleExit: build.mutation({
+            query: ({ licensePlate, vehicleTypeId }) => {
+                return {
+                    url: `${baseUrl}/api/vehicle-entry-and-exit/vehicle-exit`,
                     method: "POST",
                     headers: {
                         accept: "application/json",
@@ -505,10 +548,13 @@ export const {
     useParkingTicketCreateMutation,
     useParkingTicketUpdateMutation,
     useParkingTicketDeleteMutation,
+    useParkingTicketDeleteByLicensePlateMutation,
     useParkingTicketGetQueryMutation,
 
     // VehicleEntryAndExit
+    useLicensePlateDetectorMutation,
     useVehicleEntryMutation,
+    useVehicleExitMutation,
     useCalculateParkingFeeMutation,
 
 } = smartParkingApi;

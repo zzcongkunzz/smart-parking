@@ -46,6 +46,13 @@ export const storeSlice = createSlice({
                 state.user.balance = action.payload;
                 // console.log(current(state));
             }
+        },
+        licensePlateParkingHistory: {
+            reducer: (state, action) => {
+                // console.log("state", state);
+                state.licensePlateParkingHistory = action.payload;
+                // console.log(current(state));
+            }
         }
     },
     extraReducers: (builder) => {

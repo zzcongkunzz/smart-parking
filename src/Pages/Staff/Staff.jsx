@@ -1,50 +1,150 @@
-import './Staff.css'
 import React, {useEffect, useRef, useState} from "react";
 import {
+    Alert,
     Box,
     Button,
-    createTheme,
     FormControl,
     InputLabel,
     MenuItem,
-    Select, TextField,
-    ThemeProvider,
+    Select,
+    Snackbar,
+    TextField,
     Typography
 } from "@mui/material";
 import Grid from '@mui/material/Grid2';
+import {useLocation, useNavigate} from "react-router-dom";
+import {
+    useLicensePlateDetectorMutation,
+    usePayMutation,
+    useVehicleEntryMutation,
+    useVehicleExitMutation,
+    useVehicleTypeGetQueryMutation
+} from "../../Stores/Api/service";
+import CircularProgress from '@mui/material/CircularProgress';
+import {getPaymentMethodType} from "../../constants/Format";
+import {PaymentMethod} from "../../constants/PaymentMethod";
+import {useDispatch, useSelector} from "react-redux";
+import {storeSlice} from "../../Stores/Reducer";
 
 export default function Staff() {
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
 
     const videoRef = useRef(null);
     const canvasRef = useRef(null);
     const [imageURL, setImageURL] = useState('');
+    const location = useLocation();
+    let stream = null;
+
+    const [notification, setNotification] = React.useState({
+        openNotification: false,
+        messageNotification: '',
+        severityNotification: "success",
+    });
+    const {openNotification, messageNotification, severityNotification} = notification;
+
+    const userId = useSelector((state) => state.storeReducer.user.id);
+
+    // API
+    const [vehicleTypeGetQuery, vehicleTypeGetQueryResult] = useVehicleTypeGetQueryMutation();
+    const [licensePlateDetector, licensePlateDetectorResult] = useLicensePlateDetectorMutation();
+    const [vehicleEntry, vehicleEntryResult] = useVehicleEntryMutation();
+    const [vehicleExit, vehicleExitResult] = useVehicleExitMutation();
+    const [pay, payResult] = usePayMutation();
+
+    const [vehicleTypes, setVehicleTypes] = useState([]);
+    const [vehicleTypeId, setVehicleTypeId] = useState('');
+    const [licensePlate, setLicensePlate] = useState('');
+
+    //Lấy ra danh sách các loại xe
+    useEffect(() => {
+        const fetchData = async () => {
+            await vehicleTypeGetQuery({
+                parameters: {
+                    pageIndex: 1,
+                    pageSize: 100,
+                    includeProperties: '',
+                    filter: {},
+                    orderBy: '',
+                    sortDirection: '',
+                }
+            }).unwrap()
+                .then((originalPromiseResult) => {
+                    console.log("VehicleTypes", originalPromiseResult.items);
+                    setVehicleTypes(originalPromiseResult.items)
+                })
+                .catch((ex) => {
+
+                })
+        };
+
+        fetchData();
+
+
+    }, []);
 
     useEffect(() => {
+        startCamera();
+
+        return () => {
+            stopCamera();
+        };
+    }, []);
+
+    //Đăng kí sự kiện tắt camera khi Url thay đổi
+    useEffect(() => {
+        // Tắt camera mỗi khi URL thay đổi
+        stopCamera();
+    }, [location]);
+
+    //Đăng kí sự kiện tắt camera khi chuyển trang
+    useEffect(() => {
+        // Theo dõi sự kiện visibilitychange
+        const handleVisibilityChange = () => {
+            if (document.visibilityState === 'hidden') {
+                stopCamera(); // Dừng camera khi tab bị ẩn
+            } else if (document.visibilityState === 'visible') {
+                startCamera();
+            }
+        };
+
+        document.addEventListener('visibilitychange', handleVisibilityChange);
+
+        return () => {
+            document.removeEventListener('visibilitychange', handleVisibilityChange);
+        };
+    }, []);
+
+    const startCamera = () => {
         // Yêu cầu truy cập vào camera
         navigator.mediaDevices
-            .getUserMedia({video: true}) // Có thể thêm audio: true nếu muốn bật cả âm thanh
-            .then((stream) => {
-                // Gắn stream video vào thẻ video
+            .getUserMedia({video: true})
+            .then((mediaStream) => {
+                stream = mediaStream;
                 if (videoRef.current) {
                     videoRef.current.srcObject = stream;
                 }
             })
             .catch((err) => {
-                console.error('Lỗi khi bật camera:', err);
+                console.error('Lỗi khi truy cập camera:', err);
             });
+    }
 
-        return () => {
-            if (videoRef.current && videoRef.current.srcObject) {
-                let stream = videoRef.current.srcObject;
-                let tracks = stream.getTracks();
+    const stopCamera = () => {
+        if (stream) {
+            // Dừng tất cả các track của stream để tắt camera
+            const tracks = stream.getTracks();
+            tracks.forEach((track) => track.stop());
+            stream = null; // Xóa stream sau khi đã dừng
+        }
 
-                tracks.forEach((track) => track.stop());
-            }
-        };
-    }, []);
+        if (videoRef.current) {
+            videoRef.current.srcObject = null; // Xóa source video để giải phóng tài nguyên
+        }
+    };
 
-
-    const captureImage = () => {
+    //Nhân diện biển số xe
+    const captureImage = async () => {
         const canvas = canvasRef.current;
         const video = videoRef.current;
 
@@ -64,131 +164,351 @@ export default function Staff() {
         const ctx = canvas.getContext('2d');
         ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
 
-        // Tạo đường dẫn ảnh từ canvas
-        canvas.toBlob((blob) => {
+        // Tạo đường dẫn ảnh từ canvas và chuyển thành Blob
+        canvas.toBlob(async (blob) => {
             if (blob) {
+                //Hiển thị hình ảnh chụp lên giao diện
                 const url = URL.createObjectURL(blob);
-                setImageURL(url); // Cập nhật đường dẫn ảnh để hiển thị
+                setImageURL(url);
+
+                // Chuyển blob thành đối tượng File
+                const file = new File([blob], 'captured-image.png', {type: 'image/png'});
+
+                // Gọi API để nhận diện biển số
+                try {
+                    setLicensePlate('');
+                    setVehicleTypeId('');
+
+                    // Gọi API sử dụng build.mutation
+                    await licensePlateDetector({
+                        image: file // Gửi file ảnh đã được chuyển đổi từ blob
+                    }).unwrap()
+                        .then((originalPromiseResult) => {
+                            console.log("ListVehicle", originalPromiseResult);
+
+                            if (originalPromiseResult?.licensePlate != null && originalPromiseResult?.licensePlate != '') {
+                                setLicensePlate(originalPromiseResult.licensePlate);
+                                setNotification({
+                                    openNotification: true,
+                                    messageNotification: 'Nhận diện biển số xe thành công.',
+                                    severityNotification: "success"
+                                });
+                            } else {
+                                setNotification({
+                                    openNotification: true,
+                                    messageNotification: 'Nhận diện biển số xe thất bại.',
+                                    severityNotification: "error"
+                                });
+                            }
+
+                            if (originalPromiseResult?.vehicle != null && originalPromiseResult?.vehicle != '') {
+                                setVehicleTypeId(originalPromiseResult.vehicle.vehicleTypeId);
+                                setNotification({
+                                    openNotification: true,
+                                    messageNotification: 'Nhận diện biển số xe thành công, xe đã được đăng kí trong hệ thống.',
+                                    severityNotification: "success"
+                                });
+                            }
+
+                        })
+                        .catch((ex) => {
+                            console.error("Error during license plate detection:", ex);
+                            setNotification({
+                                openNotification: true,
+                                messageNotification: 'Ô no hệ thống có lỗi xảy ra rồi.',
+                                severityNotification: "error"
+                            });
+                        });
+                } catch (error) {
+                    console.error("Failed to send request:", error);
+                }
             }
         }, 'image/png');
+
     };
 
-    const [age, setAge] = React.useState('');
+    const handlevehicleEntry = async () => {
+        if (licensePlate == null || licensePlate == '' || vehicleTypeId == null || vehicleTypeId == '') {
+            setNotification({
+                openNotification: true,
+                messageNotification: 'Vui lòng nhập đầy đủ biển số xe và chọn loại xe.',
+                severityNotification: "error"
+            });
+        } else {
+            await vehicleEntry({
+                licensePlate,
+                vehicleTypeId,
+            }).unwrap()
+                .then((originalPromiseResult) => {
+                    console.log("vehicleEntry", originalPromiseResult);
+                    if (originalPromiseResult != null) {
+                        setNotification({
+                            openNotification: true,
+                            messageNotification: `Thông tin xe vào đã được ghi lại vui lòng di chuyển đến vị trí ${originalPromiseResult?.parkingLotCode}.`,
+                            severityNotification: "success"
+                        });
+                    } else {
+                        setNotification({
+                            openNotification: true,
+                            messageNotification: `Bãi xe đã hết vị trí đỗ cho loại xe này`,
+                            severityNotification: "error"
+                        });
+                    }
 
-    const handleChange = (event) => {
-        setAge(event.target.value);
+                })
+                .catch((ex) => {
+                    setNotification({
+                        openNotification: true,
+                        messageNotification: 'Ô no hệ thống có lỗi xảy ra rồi.',
+                        severityNotification: "error"
+                    });
+                });
+        }
+    }
+
+    const handlevehicleExit = async () => {
+        if (licensePlate == null || licensePlate == '' || vehicleTypeId == null || vehicleTypeId == '') {
+            setNotification({
+                openNotification: true,
+                messageNotification: 'Vui lòng nhập đầy đủ biển số xe và chọn loại xe.',
+                severityNotification: "error"
+            });
+        } else {
+            await vehicleExit({
+                licensePlate,
+                vehicleTypeId,
+            }).unwrap()
+                .then((originalPromiseResult) => {
+                    console.log("vehicleExit", originalPromiseResult);
+
+                    if (originalPromiseResult != null) {
+
+                        const data = originalPromiseResult;
+
+                        if (data.paymentMethod == PaymentMethod.PROCESSING_OTHER_PAYMENT.value) {
+                            dispatch(storeSlice.actions.licensePlateParkingHistory(data.licensePlate));
+                            fetchPay(data.parkingFee);
+                        } else {
+                            setNotification({
+                                openNotification: true,
+                                messageNotification: `Số tiền gửi xe đã được thanh toán qua hình thức: ${getPaymentMethodType(data.paymentMethod)}.`,
+                                severityNotification: "success"
+                            });
+                        }
+                    } else {
+                        setNotification({
+                            openNotification: true,
+                            messageNotification: `Không tìm thấy thông tin vé vào của xe`,
+                            severityNotification: "error"
+                        });
+                    }
+
+                })
+                .catch((ex) => {
+                    console.error("Error during license plate detection:", ex);
+                    setNotification({
+                        openNotification: true,
+                        messageNotification: 'Ô no hệ thống có lỗi xảy ra rồi.',
+                        severityNotification: "error"
+                    });
+                });
+        }
+
+
+    }
+
+    const fetchPay = async (customAmount) => {
+        console.log("Selected amount:", customAmount);
+
+        await pay({
+            userId: userId,
+            amount: customAmount,
+        }).unwrap()
+            .then((originalPromiseResult) => {
+                console.log(originalPromiseResult);
+                window.location.href = originalPromiseResult;
+
+
+            })
+            .catch((ex) => {
+                console.log("Exception: ,", ex)
+                setNotification({
+                    openNotification: true,
+                    messageNotification: 'Hệ thống đang bị lỗi vui lòng quay trở lại sau.',
+                    severityNotification: "error"
+                });
+            })
     };
+
+
+    const handleVehicleTypeIdChange = (event) => {
+        setVehicleTypeId(event.target.value);
+    };
+
+    const handleLicensePlateChange = (event) => {
+        setLicensePlate(event.target.value);
+    };
+
+    const handleCloseNotification = (event, reason) => {
+        if (reason === 'clickaway') {
+            return;
+        }
+
+        setNotification({...notification, openNotification: false});
+    }
 
     return (<>
+        {licensePlateDetectorResult.isLoading &&
             <Grid container spacing={3} size={12}
-                  sx={{
+                  style={{
+                      position: 'absolute',
+                      top: '50%',
+                      left: '50%',
+                      transform: 'translate(-50%, -50%)',
+                      zIndex: 1000,  // Đảm bảo CircularProgress nổi lên trên
+                      display: 'flex',
+                      justifyContent: 'center',
+                      alignItems: 'center',
                       width: '100%',
-                      background: 'rgba(46, 51, 73, 1)',
-                      minHeight: '90vh',
-                      padding: '10px',
+                      height: '100%',
+                      background: 'rgba(207,207,207,0.5)'
                   }}
             >
-                {/*Video camera và bộ button xử lý*/}
-                <Grid container size={12}>
-                    <Grid size={5}>
-                        <Typography variant="h5" align={"center"} color={"White"}>
-                            Camera
-                        </Typography>
-                        <Box
-                            component="video"
-                            sx={{width: '100%'}}
-                            ref={videoRef}
-                            autoPlay
-                            borderRadius={2}
-                        />
-                    </Grid>
-                    <Grid size={5}>
-                        <Typography variant="h5" align={"center"} color={"White"}>
-                            Ảnh
-                        </Typography>
-                        <Box
-                            component="canvas"
-                            sx={{
-                                width: '100%',
-                                display: imageURL == '' ? 'none' : 'block',
-                            }}
-                            ref={canvasRef}
-                            borderRadius={2}
-                        />
-                        <img
-                            src={`${process.env.PUBLIC_URL}/captured-image.png`}
-                            alt="Captured"
-                            style={{
-                                width: '100%',
-                                borderRadius: '8px',
-                                backgroundColor: 'gray',
-                                display: !imageURL == '' ? 'none' : 'block',
-                            }}
-                        />
-                    </Grid>
-                    <Grid size={2} sx={{marginTop: '30px'}}>
-                        <Button
-                            type="submit"
-                            variant="contained"
-                            color="primary"
-                            fullWidth
-                            size="large"
-                            onClick={captureImage}
-                        >
-                            chụp ảnh
-                        </Button>
-
-                        <Button
-                            type="submit"
-                            variant="contained"
-                            color="primary"
-                            fullWidth
-                            size="large"
-                            sx={{marginTop: '30px'}}
-                            // onClick={}
-                        >
-                            Xe vào
-                        </Button>
-
-                        <Button
-                            variant="contained"
-                            fullWidth
-                            size="large"
-                            sx={{marginTop: '30px'}}
-                            // onClick={}
-                        >
-                            Xe ra
-                        </Button>
-                    </Grid>
+                <CircularProgress
+                    size={"200px"}
+                />
+            </Grid>
+        }
+        <Grid container spacing={3} size={12}
+              sx={{
+                  width: '100%',
+                  background: 'rgba(46, 51, 73, 1)',
+                  minHeight: '90vh',
+                  padding: '10px',
+              }}
+        >
+            {/*Video camera và bộ button xử lý*/}
+            <Grid container size={12}>
+                <Grid size={5}>
+                    <Typography variant="h5" align={"center"} color={"White"}>
+                        Camera
+                    </Typography>
+                    <Box
+                        component="video"
+                        sx={{width: '100%'}}
+                        ref={videoRef}
+                        autoPlay
+                        borderRadius={2}
+                    />
                 </Grid>
+                <Grid size={5}>
+                    <Typography variant="h5" align={"center"} color={"White"}>
+                        Ảnh
+                    </Typography>
+                    <Box
+                        component="canvas"
+                        sx={{
+                            width: '100%',
+                            display: imageURL == '' ? 'none' : 'block',
+                        }}
+                        ref={canvasRef}
+                        borderRadius={2}
+                    />
+                    <img
+                        src={`${process.env.PUBLIC_URL}/captured-image.png`}
+                        alt="Captured"
+                        style={{
+                            width: '100%',
+                            borderRadius: '8px',
+                            backgroundColor: 'gray',
+                            display: !imageURL == '' ? 'none' : 'block',
+                        }}
+                    />
+                </Grid>
+                <Grid size={2} sx={{marginTop: '30px'}}>
+                    <Button
+                        type="submit"
+                        variant="contained"
+                        color="primary"
+                        fullWidth
+                        size="large"
+                        onClick={captureImage}
+                    >
+                        chụp ảnh
+                    </Button>
 
-                {/*phát hiện biển số xe và lấy dữ liệu xe*/}
-                <Grid container size={12}>
-                    <Grid size={5}>
-                        <FormControl fullWidth >
-                            <InputLabel id="demo-simple-select-label">Loại xe</InputLabel>
-                            <Select
-                                labelId="demo-simple-select-label"
-                                id="demo-simple-select"
-                                value={age}
-                                label="Age"
-                                onChange={handleChange}
-                            >
-                                <MenuItem value={10}>Xe máy</MenuItem>
-                                <MenuItem value={20}>Ô tô</MenuItem>
-                                <MenuItem value={30}>Tàu thủy</MenuItem>
-                            </Select>
-                        </FormControl>
-                    </Grid>
-                    <Grid size={5}>
-                        <TextField
-                            label="Biển số xe"
-                            variant="outlined"
-                            fullWidth
-                        />
-                    </Grid>
+                    <Button
+                        type="submit"
+                        variant="contained"
+                        color="primary"
+                        fullWidth
+                        size="large"
+                        sx={{marginTop: '30px'}}
+                        onClick={handlevehicleEntry}
+                    >
+                        Xe vào
+                    </Button>
 
+                    <Button
+                        variant="contained"
+                        fullWidth
+                        size="large"
+                        sx={{marginTop: '30px'}}
+                        onClick={handlevehicleExit}
+                    >
+                        Xe ra
+                    </Button>
                 </Grid>
             </Grid>
+
+            {/*phát hiện biển số xe và lấy dữ liệu xe*/}
+            <Grid container size={12}>
+                <Grid size={5}>
+                    <FormControl fullWidth>
+                        <InputLabel id="demo-simple-select-label">Loại xe</InputLabel>
+                        <Select
+                            labelId="demo-simple-select-label"
+                            id="demo-simple-select"
+                            value={vehicleTypeId}
+                            label="Loại xe"
+                            // variant="filled"
+                            onChange={handleVehicleTypeIdChange}
+                        >
+                            {vehicleTypes.map((type) => (
+                                <MenuItem key={type.id} value={type.id}>
+                                    {type.vehicleTypeName}
+                                </MenuItem>
+                            ))}
+                        </Select>
+                    </FormControl>
+                </Grid>
+                <Grid size={5}>
+                    <TextField
+                        label="Biển số xe"
+                        // variant="filled"
+                        fullWidth
+                        value={licensePlate}
+                        onChange={handleLicensePlateChange}
+                    />
+                </Grid>
+
+            </Grid>
+        </Grid>
+
+        <Snackbar
+            open={openNotification}
+            autoHideDuration={3000}
+            onClose={handleCloseNotification}
+            anchorOrigin={{vertical: 'top', horizontal: 'center'}}
+        >
+            <Alert
+                onClose={handleCloseNotification}
+                severity={severityNotification}
+                variant="filled"
+                sx={{width: '100%'}}
+            >
+                {messageNotification}
+            </Alert>
+        </Snackbar>
     </>)
 }
