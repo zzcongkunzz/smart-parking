@@ -1,10 +1,14 @@
 import './SidebarCustom.css'
-import { Link } from 'react-router-dom';
+import {Link, useNavigate} from 'react-router-dom';
 import {useState} from "react";
 import {Box, Button, Drawer, IconButton, List, ListItem, ListItemButton, ListItemText} from "@mui/material";
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
+import {useDispatch} from "react-redux";
 
 export default function SidebarCustom() {
+    const dispatch = useDispatch();
+    const navigate= useNavigate();
+
     const [open, setOpen] = useState(false);
 
     const toggleDrawer = (isOpen) => () => {
@@ -19,18 +23,20 @@ export default function SidebarCustom() {
             onKeyDown={toggleDrawer(false)}
         >
             <List>
-                <ListItem button>
+                <ListItemButton
+                    onClick={() => {navigate("/")}}
+                >
                     <ListItemText primary="Quản lý tài khoản" />
-                </ListItem>
-                <ListItem button>
+                </ListItemButton>
+                <ListItemButton>
                     <ListItemText primary="Quản lý loại xe" />
-                </ListItem>
-                <ListItem button>
+                </ListItemButton>
+                <ListItemButton>
                     <ListItemText primary="Quản lý chỗ đỗ xe" />
-                </ListItem>
-                <ListItem button>
+                </ListItemButton>
+                <ListItemButton>
                     <ListItemText primary="Quản lý báo cáo thống kê" />
-                </ListItem>
+                </ListItemButton>
             </List>
         </Box>
     );

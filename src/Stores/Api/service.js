@@ -85,6 +85,19 @@ export const smartParkingApi = createApi({
                 };
             },
         }),
+        userGetQuery: build.mutation({
+            query: ({ parameters }) => {
+                return {
+                    url: `${baseUrl}/api/user/getQuery`,
+                    method: "POST",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: parameters
+                };
+            },
+        }),
         addUser: build.mutation({
             query: ({ user }) => {
                 // console.log("UserUpdate", user);
@@ -110,6 +123,18 @@ export const smartParkingApi = createApi({
                         "Content-Type": "application/json",
                     },
                     body: user,
+                };
+            },
+        }),
+        userDelete: build.mutation({
+            query: ({ id }) => {
+                return {
+                    url: `${baseUrl}/api/user/deleteUser/${id}`,
+                    method: "DELETE",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
                 };
             },
         }),
@@ -513,8 +538,10 @@ export const {
 
     // User
     useGetUserMutation,
+    useUserGetQueryMutation,
     useUpdateUserMutation,
     useAddUserMutation,
+    useUserDeleteMutation,
     useChangePasswordMutation,
     usePayMutation,
     usePaymentCallBackMutation,

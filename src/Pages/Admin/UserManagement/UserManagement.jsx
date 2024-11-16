@@ -1,123 +1,369 @@
-import './UserManagement.css'
-import { DataGrid } from '@mui/x-data-grid';
+import {DataGrid} from '@mui/x-data-grid';
 import Paper from '@mui/material/Paper';
-import {Box, Button, TextField} from "@mui/material";
+import {Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, Snackbar, TextField} from "@mui/material";
 import Grid from "@mui/material/Grid2";
-import React from "react";
-
-const columns = [
-    { field: 'id', headerName: 'ID', width: 70 },
-    { field: 'name', headerName: 'Họ và tên'},
-    { field: 'firstName', headerName: 'Tên đăng nhập', width: 130 },
-    { field: '1', headerName: 'Số dư', width: 130 },
-    { field: '2', headerName: 'Quyền', width: 130 },
-    { field: '3', headerName: 'CCCD', width: 130 },
-    { field: '4', headerName: 'SĐT', width: 130 },
-    { field: '5', headerName: 'Email', width: 130 },
-    { field: '6', headerName: 'Địa chỉ', width: 130 },
-    { field: '7', headerName: 'Giới tính', width: 130 },
-    {
-        field: 'details',
-        headerName: 'Chi tiết',
-        width: 150,
-        renderCell: (params) => (
-            <Button
-                variant="contained"
-                color="success"
-                // onClick={() => handleDelete(params.row)}
-            >
-                Chi tiết
-            </Button>
-        ),
-    },
-    {
-        field: 'edit',
-        headerName: 'Chỉnh sửa',
-        width: 150,
-        renderCell: (params) => (
-            <Button
-                variant="contained"
-                color="primary"
-                // onClick={() => handleEdit(params.row)}
-            >
-                Chỉnh sửa
-            </Button>
-        ),
-    },
-    {
-        field: 'delete',
-        headerName: 'Xóa',
-        width: 150,
-        renderCell: (params) => (
-            <Button
-                variant="contained"
-                color="error"
-                // onClick={() => handleDelete(params.row)}
-            >
-                Xóa
-            </Button>
-        ),
-    },
-];
-
-const rows = [
-    { id: 1, name: 'Đặng Thành Công', firstName: 'congdt', '1': 50000, '2': 'Admin', '3': '123456789', '4': '0987654321', '5': 'cong@example.com', '6': 'Hà Nội', '7': 'Nam' },
-    { id: 2, name: 'Nguyễn Văn A', firstName: 'nguyenvana', '1': 10000, '2': 'User', '3': '987654321', '4': '0123456789', '5': 'nguyenvana@example.com', '6': 'TP.HCM', '7': 'Nam' },
-    { id: 3, name: 'Trần Thị B', firstName: 'tranthib', '1': 30000, '2': 'User', '3': '1122334455', '4': '0999888777', '5': 'tranthib@example.com', '6': 'Đà Nẵng', '7': 'Nữ' },
-    { id: 4, name: 'Lê Văn C', firstName: 'levanc', '1': 45000, '2': 'Admin', '3': '2233445566', '4': '0777888999', '5': 'levanc@example.com', '6': 'Hải Phòng', '7': 'Nam' },
-    { id: 5, name: 'Phạm Thị D', firstName: 'phamthid', '1': 25000, '2': 'User', '3': '3344556677', '4': '0333444555', '5': 'phamthid@example.com', '6': 'Cần Thơ', '7': 'Nữ' },
-    { id: 6, name: 'Võ Văn E', firstName: 'vovane', '1': 60000, '2': 'User', '3': '4455667788', '4': '0111222333', '5': 'vovane@example.com', '6': 'Vũng Tàu', '7': 'Nam' },
-    { id: 7, name: 'Hoàng Thị F', firstName: 'hoangthif', '1': 80000, '2': 'Admin', '3': '5566778899', '4': '0888877665', '5': 'hoangthif@example.com', '6': 'Hà Nội', '7': 'Nữ' },
-    { id: 8, name: 'Phan Văn G', firstName: 'phanvang', '1': 120000, '2': 'User', '3': '6677889900', '4': '0765554433', '5': 'phanvang@example.com', '6': 'Huế', '7': 'Nam' },
-    { id: 9, name: 'Nguyễn Thị H', firstName: 'nguyenthih', '1': 90000, '2': 'Admin', '3': '7788990011', '4': '0444666777', '5': 'nguyenthih@example.com', '6': 'Nghệ An', '7': 'Nữ' },
-    { id: 10, name: 'Đỗ Văn K', firstName: 'dovank', '1': 75000, '2': 'User', '3': '8899001122', '4': '0333555666', '5': 'dovank@example.com', '6': 'Quảng Nam', '7': 'Nam' }
-];
-
-const paginationModel = { page: 0, pageSize: 5 };
+import React, {useEffect, useState} from "react";
+import {useUserDeleteMutation, useUserGetQueryMutation} from "../../../Stores/Api/service";
+import {useDispatch} from "react-redux";
+import {useNavigate} from "react-router-dom";
+import {useFormik} from "formik";
+import * as Yup from 'yup';
 
 export default function UserManagement() {
-    return (<>
-        <Grid container spacing={2}
-            sx={{}}
-        >
-            <Grid container size={"grow"} justifyContent={"space-between"} paddingRight={"10px"}>
-                <TextField id="outlined-basic" label="ID" variant="filled" sx={{width: '23%'}} />
-                <TextField id="outlined-basic" label="Họ và Tên" variant="filled" sx={{width: '23%'}} />
-                <TextField id="outlined-basic" label="Tên đăng nhập" variant="filled" sx={{width: '23%'}} />
-                <TextField id="outlined-basic" label="CCCD" variant="filled" sx={{width: '23%'}} />
-                <TextField id="outlined-basic" label="SDT" variant="filled" sx={{width: '23%'}} />
-            </Grid>
-            <Grid size={2} container justifyContent="center" alignItems="center">
-                <Button
-                    type="submit"
-                    variant="contained"
-                    color="primary"
-                    fullWidth
-                    sx={{}}
-                >
-                    Tìm kiếm
-                </Button>
-                <Button
-                    type="submit"
-                    variant="contained"
-                    color="primary"
-                    fullWidth
-                    sx={{}}
-                >
-                    Thêm mới
-                </Button>
-            </Grid>
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
 
-        </Grid>
-        <Paper sx={{ height: 400, width: '100%', marginTop: '30px' }}>
+    // API
+    const [getQueryApi, getQueryApiResult] = useUserGetQueryMutation();
+    const [deleteApi, deleteApiResult] = useUserDeleteMutation();
+
+
+    const [notification, setNotification] = React.useState({
+        openNotification: false,
+        messageNotification: '',
+        severityNotification: "success",
+    });
+    const {openNotification, messageNotification, severityNotification} = notification;
+
+    const [filter, setFilter] = React.useState({})
+    const [paginationModel, setPaginationModel] = useState({page: 0, pageSize: 5});
+    const {page, pageSize} = paginationModel;
+
+    const [openDialog, setOpenDialog] = useState(false);
+    const [selectedId, setSelectedId] = useState(null); // Dùng để lưu ID của phần tử sẽ xóa
+
+    const [totalItems, setTotalItems] = useState(0);
+
+    const [rows, setRow] = useState([]);
+
+    const columns = [
+        {field: 'id', headerName: 'ID', maxWidth:300},
+        {field: 'fullName', headerName: 'Họ và tên'},
+        {field: 'userName', headerName: 'Tên đăng nhập', width: 130},
+        {field: 'email', headerName: 'Email', width: 130},
+        {field: 'cccd', headerName: 'Cccd', width: 130},
+        {field: 'address', headerName: 'Địa chỉ', width: 130},
+        {field: 'phoneNumber', headerName: 'SĐT', width: 130},
+        {field: 'gender', headerName: 'Giới tính', width: 130,
+            valueGetter: (params) => {
+                return (Number(params) === 0 ? 'Nam' : 'Nữ')},
+        },
+        {
+            field: 'details',
+            headerName: 'Chi tiết',
+            width: 150,
+            renderCell: (params) => {
+                // console.log(params);
+
+                return (<Button
+                    variant="contained"
+                    color="success"
+                    // onClick={() => handleDelete(params.row)}
+                >
+                    Chi tiết
+                </Button>)
+            },
+        },
+        {
+            field: 'edit',
+            headerName: 'Chỉnh sửa',
+            width: 150,
+            renderCell: (params) => {
+                // console.log(params);
+
+                return (<Button
+                    variant="contained"
+                    color="primary"
+                    onClick={() => navigate(`/user/${params.id}`)}
+                >
+                    Chỉnh sửa
+                </Button>)
+            },
+        },
+        {
+            field: 'delete',
+            headerName: 'Xóa',
+            width: 150,
+            renderCell: (params) => {
+                // console.log(params);
+
+                return (<Button
+                    variant="contained"
+                    color="error"
+                    onClick={() => handleOpenDialog(params.id)}
+                >
+                    Xóa
+                </Button>)
+            },
+        },
+    ];
+
+    useEffect(() => {
+        fetchGetQuery({
+            pageIndex: page + 1,
+            pageSize: pageSize,
+            includeProperties: '',
+            filter: filter,
+            orderBy: '',
+            sortDirection: '',
+        });
+    }, [paginationModel, filter]);
+
+    const fetchGetQuery = async (parameters) => {
+        await getQueryApi({
+            parameters
+        }).unwrap()
+            .then((originalPromiseResult) => {
+                console.log(originalPromiseResult);
+                const data = originalPromiseResult;
+                if (data != null) {
+                    setRow(data.items);
+                    setTotalItems(Number(data.totalItem));
+                }
+
+            })
+            .catch((ex) => {
+
+            })
+    }
+
+    const fetchGeDelete= async (id) => {
+        console.log(id);
+        await deleteApi({
+            id
+        }).unwrap()
+            .then((originalPromiseResult) => {
+                console.log(originalPromiseResult);
+                const data = originalPromiseResult;
+                if (data != null) {
+                    const updatedRows = rows.filter(row => row.id !== id);
+                    setRow(updatedRows)
+                    setNotification({
+                        openNotification: true,
+                        messageNotification: 'Xóa người dùng thành công.',
+                        severityNotification: "success"
+                    });
+                }
+                else {
+                    setNotification({
+                        openNotification: true,
+                        messageNotification: 'Xóa người dùng thất bại.',
+                        severityNotification: "error"
+                    });
+                }
+            })
+            .catch((ex) => {
+
+            })
+    }
+
+    const formik = useFormik({
+        initialValues: {
+            Id: '',
+            FullName: '',
+            UserName: '',
+            Cccd: '',
+            PhoneNumber: '',
+        },
+        validationSchema: Yup.object({
+            Id: Yup.string(),
+            FullName: Yup.string(),
+            UserName: Yup.string(),
+            Cccd: Yup.string()
+                .length(12, 'CCCD phải có 12 ký tự')
+                .matches(/^[0-9]+$/, 'CCCD chỉ được chứa số')
+                .nullable() // Cho phép giá trị null hoặc undefined
+                .notRequired(),
+            PhoneNumber: Yup.string()
+                .matches(/^0\d{9}$/, 'Số điện thoại phải có 10 chữ số và bắt đầu bằng 0')
+                .nullable()
+                .notRequired(),
+        }),
+        onSubmit: (values) => {
+            console.log('Form Values:', values);
+
+            const filter = {};
+
+            // Kiểm tra các thuộc tính của initialValues và thêm vào filter nếu không phải null hoặc ""
+            Object.keys(values).forEach((key) => {
+                if (values[key] != null && values[key] !== "") {
+                    filter[key] = values[key];
+                }
+            });
+
+            setFilter(filter)
+        },
+    });
+
+    const handlePaginationChange = (newPaginationModel) => {
+        setPaginationModel(newPaginationModel);
+    };
+
+    // Mở dialog
+    const handleOpenDialog = (id) => {
+        setSelectedId(id);
+        setOpenDialog(true);
+    };
+
+    // Đóng dialog
+    const handleCloseDialog = () => {
+        setOpenDialog(false);
+        setSelectedId(null);
+    };
+
+    // Xử lý khi người dùng xác nhận xóa
+    const handleDelete = async () => {
+        if (selectedId !== null) {
+            // Thực hiện xóa phần tử từ API
+            await fetchGeDelete(selectedId);
+        }
+        handleCloseDialog();
+    };
+
+
+    const handleCloseNotification = (event, reason) => {
+        if (reason === 'clickaway') {
+            return;
+        }
+
+        setNotification({...notification, openNotification: false});
+    }
+
+
+    return (<>
+        <form onSubmit={formik.handleSubmit}>
+            <Grid container spacing={2}>
+                <Grid container size={"grow"} justifyContent={"space-between"} paddingRight={"10px"}>
+                    <TextField
+                        id="Id"
+                        name="Id"
+                        label="ID"
+                        variant="filled"
+                        sx={{width: '23%'}}
+                        value={formik.values.Id}
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        error={formik.touched.Id && Boolean(formik.errors.Id)}
+                        helperText={formik.touched.Id && formik.errors.Id}
+                    />
+                    <TextField
+                        id="FullName"
+                        name="FullName"
+                        label="Họ và Tên"
+                        variant="filled"
+                        sx={{width: '23%'}}
+                        value={formik.values.FullName}
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        error={formik.touched.FullName && Boolean(formik.errors.FullName)}
+                        helperText={formik.touched.FullName && formik.errors.FullName}
+                    />
+                    <TextField
+                        id="UserName"
+                        name="UserName"
+                        label="Tên đăng nhập"
+                        variant="filled"
+                        sx={{width: '23%'}}
+                        value={formik.values.UserName}
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        error={formik.touched.UserName && Boolean(formik.errors.UserName)}
+                        helperText={formik.touched.UserName && formik.errors.UserName}
+                    />
+                    <TextField
+                        id="Cccd"
+                        name="Cccd"
+                        label="CCCD"
+                        variant="filled"
+                        sx={{width: '23%'}}
+                        value={formik.values.Cccd}
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        error={formik.touched.Cccd && Boolean(formik.errors.Cccd)}
+                        helperText={formik.touched.Cccd && formik.errors.Cccd}
+                    />
+                    <TextField
+                        id="PhoneNumber"
+                        name="PhoneNumber"
+                        label="SDT"
+                        variant="filled"
+                        sx={{width: '23%'}}
+                        value={formik.values.PhoneNumber}
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        error={formik.touched.PhoneNumber && Boolean(formik.errors.PhoneNumber)}
+                        helperText={formik.touched.PhoneNumber && formik.errors.PhoneNumber}
+                    />
+                </Grid>
+                <Grid size={2} container justifyContent="center" alignItems="center">
+                    <Button
+                        type="submit"
+                        variant="contained"
+                        color="primary"
+                        fullWidth
+                        sx={{}}
+                    >
+                        Tìm kiếm
+                    </Button>
+                    <Button
+                        variant="contained"
+                        color="primary"
+                        fullWidth
+                        onClick={() => navigate(`/user/null`)}
+                        sx={{}}
+                    >
+                        Thêm mới
+                    </Button>
+                </Grid>
+            </Grid>
+        </form>
+
+        <Paper sx={{height: 400, width: '100%', marginTop: '30px'}}>
             <DataGrid
                 rows={rows}
                 columns={columns}
-                initialState={{ pagination: { paginationModel } }}
-                pageSizeOptions={[5, 10]}
-                checkboxSelection
-                sx={{ border: 0 }}
+                paginationMode="server"
+                paginationModel={paginationModel}
+                onPaginationModelChange={handlePaginationChange}
+                pageSizeOptions={[5, 20, 50, 100]}
+                rowCount={totalItems}
+                // checkboxSelection
+                loading={getQueryApiResult.isLoading}
+                sx={{border: 0}}
             />
         </Paper>
+
+        {/* Dialog xác nhận xóa */}
+        <Dialog open={openDialog} onClose={handleCloseDialog}>
+            <DialogTitle>Xác nhận xóa</DialogTitle>
+            <DialogContent>
+                Bạn chắc chắn muốn xóa phần tử có id: {selectedId}
+            </DialogContent>
+            <DialogActions>
+                <Button onClick={handleCloseDialog} color="primary">
+                    Hủy bỏ
+                </Button>
+                <Button onClick={handleDelete} color="secondary">
+                    Xóa
+                </Button>
+            </DialogActions>
+        </Dialog>
+
+        {/*Thông báo*/}
+        <Snackbar
+            open={openNotification}
+            autoHideDuration={3000}
+            onClose={handleCloseNotification}
+            anchorOrigin={{vertical: 'top', horizontal: 'center'}}
+        >
+            <Alert
+                onClose={handleCloseNotification}
+                severity={severityNotification}
+                variant="filled"
+                sx={{width: '100%'}}
+            >
+                {messageNotification}
+            </Alert>
+        </Snackbar>
     </>);
 }
