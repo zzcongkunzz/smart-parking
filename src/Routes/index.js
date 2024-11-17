@@ -12,8 +12,11 @@ import UserEdit from "../Pages/Admin/UserManagement/UserEdit/UserEdit";
 import ChangePassword from "../Pages/ChangePassword/ChangePassword";
 import TopUpAccount from "../Pages/Customer/TopUpAccount/TopUpAccount";
 import TransactionHistory from "../Pages/Customer/TransactionHistory/TransactionHistory";
-import VehicleEdit from "../Pages/Admin/VehicleManagement/VehicleEdit/VehicleEdit";
+import VehicleEdit from "../Pages/Admin/UserManagement/UserManagementDetail/VehicleAndMonthlyTicketManagement/VehicleEdit/VehicleEdit";
 import StaffParkingFee from "../Pages/Staff/StaffParkingFee/StaffParkingFee";
+import UserManagementDetail from "../Pages/Admin/UserManagement/UserManagementDetail/UserManagementDetail.js";
+import VehicleAndMonthlyTicketsManagement
+    from "../Pages/Admin/UserManagement/UserManagementDetail/VehicleAndMonthlyTicketManagement/VehicleAndMonthlyTicketManagement";
 
 
 const publicRouter = [
@@ -73,6 +76,26 @@ const adminRouter = [
                 title={'Thông tin tài khoản'}
             >
                 <UserEdit></UserEdit>
+            </LoginAdminLayout>
+        ))()
+    },
+    {
+        path: '/userManagementDetail',
+        element: (() => (
+            <LoginAdminLayout
+                title={'Quản lý tài khoản'}
+            >
+                <UserManagementDetail></UserManagementDetail>
+            </LoginAdminLayout>
+        ))()
+    },
+    {
+        path: '/userManagementDetail/vehicleAndMonthlyTicketManagement',
+        element: (() => (
+            <LoginAdminLayout
+                title={'Quản lý xe và vé tháng của người dùng'}
+            >
+                <VehicleAndMonthlyTicketsManagement></VehicleAndMonthlyTicketsManagement>
             </LoginAdminLayout>
         ))()
     },

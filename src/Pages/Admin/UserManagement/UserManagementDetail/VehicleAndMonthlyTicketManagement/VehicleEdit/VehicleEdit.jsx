@@ -14,20 +14,23 @@ import {
 } from "@mui/material";
 import React, {useEffect, useState} from "react";
 import {useDispatch, useSelector} from "react-redux";
-import {useNavigate, useParams} from "react-router-dom";
+import {useLocation, useNavigate, useParams} from "react-router-dom";
 import {
     useVehicleCreateMutation,
     useVehicleGetQueryMutation,
     useVehicleTypeGetQueryMutation,
     useVehicleUpdateMutation
-} from "../../../../Stores/Api/service";
-import VehicleInformation from "../../../Customer/CustomerHome/VehicleInformation/VehicleInformation";
+} from "../../../../../../Stores/Api/service";
+import VehicleInformation from "../../../../../Customer/CustomerHome/VehicleInformation/VehicleInformation";
 
 export default function VehicleEdit() {
     const dispatch = useDispatch();
     const navigate = useNavigate();
+    const location = useLocation();
+    const queryParams = new URLSearchParams(location.search);
 
-    const userId = useSelector((state) => state.storeReducer.user.id);
+    const reduxUserId = useSelector((state) => state.storeReducer.user.id);
+    let userId = queryParams.get('userId') ?? reduxUserId;
 
     let {id} = useParams();
     id = id === 'null' ? null : id;
@@ -165,7 +168,7 @@ export default function VehicleEdit() {
                     });
 
                     setTimeout(() => {
-                        navigate('/');
+                        navigate(-1);
                     }, 1000);
 
                 }
@@ -209,7 +212,7 @@ export default function VehicleEdit() {
                     });
 
                     setTimeout(() => {
-                        navigate('/');
+                        navigate(-1);
                     }, 1000);
                 }
                 else {

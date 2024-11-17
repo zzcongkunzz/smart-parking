@@ -35,6 +35,12 @@ export default function SidebarCustom() {
                     <ListItemText primary="Quản lý chỗ đỗ xe" />
                 </ListItemButton>
                 <ListItemButton>
+                    <ListItemText primary="Quản lý vé xe" />
+                </ListItemButton>
+                <ListItemButton>
+                    <ListItemText primary="Quản lý lịch sử gửi xe xe" />
+                </ListItemButton>
+                <ListItemButton>
                     <ListItemText primary="Quản lý báo cáo thống kê" />
                 </ListItemButton>
             </List>

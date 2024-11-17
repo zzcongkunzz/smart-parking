@@ -63,6 +63,8 @@ export default function VehicleInformation({data}) {
         };
 
         fetchData();
+
+        fetchGetMonthlyTicketOfVehicle();
     }, [])
 
     //Tính tổng tiền khi số tháng thay đổi
@@ -245,7 +247,7 @@ export default function VehicleInformation({data}) {
     }
 
     const onClickBtnMonthlyTicket = async (e) => {
-        await fetchGetMonthlyTicketOfVehicle();
+        // await fetchGetMonthlyTicketOfVehicle();
         if (parkingTicket != null) {
             await fetchCalculateParkingFee();
         }
@@ -356,9 +358,9 @@ export default function VehicleInformation({data}) {
                     sx={{marginTop: '30px'}}
                     onClick={() => {navigate(`/Vehicle/${data.id}`)}}
                     style={{
-                        backgroundColor: inParkingLot ? 'rgba(45,48,50,0.7)' : 'rgb(144, 202, 249)'
+                        backgroundColor: (inParkingLot || (monthlyTicket != null)) ? 'rgba(45,48,50,0.7)' : 'rgb(144, 202, 249)'
                     }}
-                    disabled={inParkingLot}
+                    disabled={inParkingLot || (monthlyTicket != null)}
                 >
                     Sửa thông tin xe
                 </Button>
@@ -368,9 +370,9 @@ export default function VehicleInformation({data}) {
                     sx={{marginTop: '30px'}}
                     onClick={handleDeleteVehicle}
                     style={{
-                        backgroundColor: inParkingLot ? 'rgba(45,48,50,0.7)' : 'rgb(144, 202, 249)'
+                        backgroundColor: (inParkingLot || (monthlyTicket != null)) ? 'rgba(45,48,50,0.7)' : 'rgb(144, 202, 249)'
                     }}
-                    disabled={inParkingLot}
+                    disabled={inParkingLot || (monthlyTicket != null)}
                 >
                     Xóa xe
                 </Button>

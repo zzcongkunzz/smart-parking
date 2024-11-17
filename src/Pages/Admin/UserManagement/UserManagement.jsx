@@ -8,6 +8,7 @@ import {useDispatch} from "react-redux";
 import {useNavigate} from "react-router-dom";
 import {useFormik} from "formik";
 import * as Yup from 'yup';
+import {formatCurrency} from "../../../constants/Format";
 
 export default function UserManagement() {
     const dispatch = useDispatch();
@@ -48,6 +49,10 @@ export default function UserManagement() {
             valueGetter: (params) => {
                 return (Number(params) === 0 ? 'Nam' : 'Nữ')},
         },
+        {field: 'balance', headerName: 'Số dư', width: 130,
+            valueGetter: (params) => {
+                return (formatCurrency(params))},
+        },
         {
             field: 'details',
             headerName: 'Chi tiết',
@@ -58,7 +63,7 @@ export default function UserManagement() {
                 return (<Button
                     variant="contained"
                     color="success"
-                    // onClick={() => handleDelete(params.row)}
+                    onClick={() => navigate(`/userManagementDetail?userId=${params.id}`)}
                 >
                     Chi tiết
                 </Button>)

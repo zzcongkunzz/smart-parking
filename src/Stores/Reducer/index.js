@@ -53,7 +53,14 @@ export const storeSlice = createSlice({
                 state.licensePlateParkingHistory = action.payload;
                 // console.log(current(state));
             }
-        }
+        },
+        userSelected: {
+            reducer: (state, action) => {
+                // console.log("state", state);
+                state.userSelected = action.payload;
+                // console.log(current(state));
+            }
+        },
     },
     extraReducers: (builder) => {
         builder
