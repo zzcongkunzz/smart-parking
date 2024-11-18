@@ -54,7 +54,8 @@ export default function UserManagementDetail() {
                 <ListItemText primary="Quản lý xe và vé tháng của người dùng" />
             </ListItemButton>
             <ListItemButton
-                // onClick={() => {navigate("/")}}
+                onClick={() => {navigate(`${location.pathname}/transactionHistoryManagement${location.search}`)}}
+
             >
                 <ListItemText primary="Quản lý lịch sử giao dịch của người dùng" />
             </ListItemButton>

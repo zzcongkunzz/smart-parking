@@ -17,6 +17,11 @@ import StaffParkingFee from "../Pages/Staff/StaffParkingFee/StaffParkingFee";
 import UserManagementDetail from "../Pages/Admin/UserManagement/UserManagementDetail/UserManagementDetail.js";
 import VehicleAndMonthlyTicketsManagement
     from "../Pages/Admin/UserManagement/UserManagementDetail/VehicleAndMonthlyTicketManagement/VehicleAndMonthlyTicketManagement";
+import TransactionHistoryManagement
+    from "../Pages/Admin/UserManagement/UserManagementDetail/TransactionHistoryManagement/TransactionHistoryManagement";
+import TransactionHistoryEdit
+    from "../Pages/Admin/UserManagement/UserManagementDetail/TransactionHistoryManagement/TransactionHistoryEdit/TransactionHistoryEdit";
+import ReportManagement from "../Pages/Admin/ReportManagement/ReportManagement";
 
 
 const publicRouter = [
@@ -100,6 +105,46 @@ const adminRouter = [
         ))()
     },
     {
+        path: '/Vehicle/:id',
+        element: (() => (
+            <LoginAdminLayout
+                title="Chỉnh sửa thông tin xe"
+            >
+                <VehicleEdit></VehicleEdit>
+            </LoginAdminLayout>
+        ))()
+    },
+    {
+        path: '/userManagementDetail/transactionHistoryManagement',
+        element: (() => (
+            <LoginAdminLayout
+                title={'Quản lý lịch sử giao dịch của người dùng'}
+            >
+                <TransactionHistoryManagement></TransactionHistoryManagement>
+            </LoginAdminLayout>
+        ))()
+    },
+    {
+        path: '/transactionHistory/:id',
+        element: (() => (
+            <LoginAdminLayout
+                title={'Chỉnh sửa lịch sử giao dịch'}
+            >
+                <TransactionHistoryEdit></TransactionHistoryEdit>
+            </LoginAdminLayout>
+        ))()
+    },
+    {
+        path: '/reportManagement',
+        element: (() => (
+            <LoginAdminLayout
+                title={'Báo cáo thống kê'}
+            >
+                <ReportManagement></ReportManagement>
+            </LoginAdminLayout>
+        ))()
+    },
+    {
         path: '/user/changePassword',
         element: (() => (
             <LoginAdminLayout
@@ -109,16 +154,7 @@ const adminRouter = [
             </LoginAdminLayout>
         ))()
     },
-    {
-        path: '/Vehicle/:id',
-        element: (() => (
-            <LoginAdminLayout
-                title="Thông tin xe"
-            >
-                <VehicleEdit></VehicleEdit>
-            </LoginAdminLayout>
-        ))()
-    },
+
 ];
 
 const staffRouter = [

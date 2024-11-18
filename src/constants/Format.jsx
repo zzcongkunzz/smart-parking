@@ -36,7 +36,17 @@ export const getPaymentMethodType = (paymentMethodTypeValue) => {
 };
 
 export const formatTime = (transactionTime) => {
-    const date = new Date(transactionTime + 'z');
+    if (!transactionTime.endsWith('Z') && !transactionTime.endsWith('z')) {
+        transactionTime = transactionTime + 'z';
+    }
+
+    if (transactionTime.endsWith('Z')) {
+        transactionTime = transactionTime.slice(0, -1) + 'z';
+    }
+
+    // console.log("transactionTime", transactionTime);
+
+    const date = new Date(transactionTime);
 
     const hours = date.getHours().toString().padStart(2, '0');
     const minutes = date.getMinutes().toString().padStart(2, '0');
