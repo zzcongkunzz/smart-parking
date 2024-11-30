@@ -37,8 +37,8 @@ export default function Register() {
                 .email('Email không hợp lệ')
                 .required('Vui lòng nhập email'),
             userName: Yup.string()
-                .matches(/^[a-zA-Z0-9](?:[a-zA-Z0-9._]{1,18}[a-zA-Z0-9])?$/, 'Tên đăng nhập chỉ có thể bao gồm chữ cái, số, dấu chấm hoặc dấu gạch dưới và không có ký tự đặc biệt ở đầu hoặc cuối')
                 .min(3, 'Tên đăng nhập phải có ít nhất 3 ký tự')
+                .matches(/^[a-zA-Z0-9](?:[a-zA-Z0-9._]{1,18}[a-zA-Z0-9])?$/, 'Tên đăng nhập chỉ có thể bao gồm chữ cái, số, dấu chấm hoặc dấu gạch dưới và không có ký tự đặc biệt ở đầu hoặc cuối')
                 // .max(20, 'Tên đăng nhập không được quá 20 ký tự')
                 .required('Vui lòng nhập tên đăng nhập'),
             password: Yup.string()

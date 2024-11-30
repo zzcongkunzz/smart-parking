@@ -40,7 +40,9 @@ export default function SidebarCustom() {
                 <ListItemButton>
                     <ListItemText primary="Quản lý lịch sử gửi xe xe" />
                 </ListItemButton>
-                <ListItemButton>
+                <ListItemButton
+                    onClick={() => {navigate("/reportManagement")}}
+                >
                     <ListItemText primary="Quản lý báo cáo thống kê" />
                 </ListItemButton>
             </List>

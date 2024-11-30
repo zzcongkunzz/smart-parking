@@ -527,6 +527,23 @@ export const smartParkingApi = createApi({
                 };
             },
         }),
+        //Report
+        report: build.mutation({
+            query: ({ month, year }) => {
+                const query = month != null && month !== '' ?
+                    `?month=${month}&year=${year}` :
+                    `?year=${year}`;
+
+                return {
+                    url: `${baseUrl}/api/report/get-report-data${query}`,
+                    method: "GET",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                };
+            },
+        }),
     }),
 });
 
@@ -583,5 +600,9 @@ export const {
     useVehicleEntryMutation,
     useVehicleExitMutation,
     useCalculateParkingFeeMutation,
+
+    //Report
+    useReportMutation,
+
 
 } = smartParkingApi;
