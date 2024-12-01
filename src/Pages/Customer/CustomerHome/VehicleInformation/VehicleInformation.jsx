@@ -247,7 +247,7 @@ export default function VehicleInformation({data}) {
     }
 
     const onClickBtnMonthlyTicket = async (e) => {
-        // await fetchGetMonthlyTicketOfVehicle();
+        await fetchGetMonthlyTicketOfVehicle();
         if (parkingTicket != null) {
             await fetchCalculateParkingFee();
         }
@@ -256,6 +256,7 @@ export default function VehicleInformation({data}) {
     }
 
     const onClickBtnParkingTicketInfomation = async (e) => {
+        await fetchParkingTicketGetQuery()
         await fetchCalculateParkingFee();
         if (parkingTicket != null) {
             handleOpenDialogParkingTicket()

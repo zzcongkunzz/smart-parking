@@ -1,5 +1,8 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import ForgotPassword from "../../Pages/ForgotPassword/ForgotPassword";
+import {AES, enc} from "crypto-js";
+import {DecryptStore} from "../../constants/EncryptEndDecrypt";
+import {storeSlice} from "../Reducer";
 
 
 const baseQuery = fetchBaseQuery({ baseUrl: "" });
@@ -8,11 +11,41 @@ const baseQuery = fetchBaseQuery({ baseUrl: "" });
 // const localhost = "192.168.78.1";
 const baseUrl = `http://localhost:5117`;
 const baseQueryWithReauth = async (args, api, extraOptions) => {
+    //Lấy ra dữ liệu
+    const store = DecryptStore();
+
+    //Thêm ACCESS_TOKEN vào header
+    args.headers.Authorization = `Bearer ${store?.ACCESS_TOKEN}`;
     let result = await baseQuery(args, api, extraOptions);
-    // console.log("custom", result);
 
     if (result.error && result.error.status === 401) {
-        // try to get a new token
+
+        const argRTK = {
+            url: `http://localhost:5117/api/authentication/RefreshJwtToken`,
+            method: "POST",
+            headers: {
+                accept: "application/json",
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(store?.REFRESH_TOKEN),
+        };
+
+        const refreshResult = await baseQuery(argRTK, api, extraOptions);
+
+        if (refreshResult.data) {
+            // Thêm token mới vào store
+            // console.log(refreshResult.data);
+            api.dispatch(storeSlice.actions.login(refreshResult.data));
+
+            // Đổi lại token mới cho header
+            args.headers.Authorization = `Bearer ${refreshResult.data.token}`
+            result = await baseQuery(args, api, extraOptions);
+            // console.log(args);
+        } else {
+            api.dispatch(storeSlice.actions.logout());
+        }
+
+
     }
     // console.log("args", args);
 

@@ -3,24 +3,13 @@ import {
 } from "@reduxjs/toolkit";
 import {initReducer, } from "./initStoreReducer";
 import {json} from "react-router-dom";
+import { AES, enc } from 'crypto-js';
+import {DecryptStore, EncryptStore} from "../../constants/EncryptEndDecrypt";
 
-let store;
-const itm = localStorage.getItem("store");
-if (!!itm) {
-    // Nếu dùng mã hóa
-    // const bytes = AES.decrypt(itm, secret);
-    // const decrypted = bytes.toString(enc.Utf8);
-    // store = JSON.parse(decrypted);
-
-    // Không dùng mã hóa
-    store = JSON.parse(itm);
-
-    //console.log(store);
-}
 
 export const storeSlice = createSlice({
     name: 'store',
-    initialState: (store ?? initReducer),
+    initialState: (DecryptStore() ?? initReducer),
     reducers: {
         login: {
             reducer: (state, action) => {
@@ -28,6 +17,7 @@ export const storeSlice = createSlice({
                 state.ACCESS_TOKEN = action.payload.token;
                 state.EXPIRES_AT = action.payload.expiresAt;
                 state.REFRESH_TOKEN = action.payload.refreshToken;
+                state.RefreshTokenExpiresAt =  action.payload.refreshTokenExpiresAt;
                 state.ROLES = action.payload.roles[0];
                 state.user = action.payload.userInformation;
                 // console.log(current(state));
@@ -68,10 +58,10 @@ export const storeSlice = createSlice({
                 (state, action) => {
                     let data = { ...state };
                     // Nếu dùng mã hóa
-                    // sessionStorage.setItem("store", AES.encrypt(JSON.stringify(data), secret).toString());
+                    EncryptStore(data);
 
                     // Không dùng mã hóa
-                    localStorage.setItem('store', JSON.stringify(data));
+                    // localStorage.setItem('store', JSON.stringify(data));
                 })
             .addDefaultCase((state, action) => {
 

@@ -1,8 +1,9 @@
 import './App.css';
 import {Navigate, Route, Routes} from "react-router-dom";
 import {adminRouter, customerRouter, publicRouter, staffRouter} from "./Routes";
-import {useSelector} from "react-redux";
+import {useDispatch, useSelector} from "react-redux";
 import {ROLE_ADMIN, ROLE_CUSTOMER, ROLE_STAFF, ROLE_USER} from "./constants/roles";
+import {storeSlice} from "./Stores/Reducer";
 
 function App() {
     const renderRoutes = (routes) => {
@@ -10,14 +11,20 @@ function App() {
             <Route key={index} path={route.path} element={route.element}/>
         ));
     };
+    const dispatch = useDispatch();
 
     const ACCESS_TOKEN = useSelector((state) => state.storeReducer.ACCESS_TOKEN);
+    const RefreshTokenExpiresAt = useSelector((state) => state.storeReducer.RefreshTokenExpiresAt);
+
     const ROLE = useSelector((state) => state.storeReducer.ROLES);
     const admin = ROLE_ADMIN == ROLE;
     const staff = ROLE_STAFF == ROLE;
     const customer = ROLE_CUSTOMER == ROLE;
 
-    if(ACCESS_TOKEN == null){
+    if(ACCESS_TOKEN == null  ||
+        (ACCESS_TOKEN != null &&  new Date(RefreshTokenExpiresAt).getTime() < Date.now())
+    ){
+        dispatch(storeSlice.actions.logout());
         return (
             <Routes>
                 {renderRoutes(publicRouter)}

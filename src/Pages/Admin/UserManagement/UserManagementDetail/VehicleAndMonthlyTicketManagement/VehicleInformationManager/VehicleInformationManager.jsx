@@ -303,6 +303,7 @@ export default function VehicleInformationManager({data}) {
     }
 
     const onClickBtnParkingTicketInfomation = async (e) => {
+        await fetchParkingTicketGetQuery();
         await fetchCalculateParkingFee();
         if (parkingTicket != null) {
             handleOpenDialogParkingTicket()
