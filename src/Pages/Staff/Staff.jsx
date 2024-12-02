@@ -8,16 +8,24 @@ import {
     MenuItem,
     Select,
     Snackbar,
+    Table,
+    TableBody,
+    TableCell,
+    TableContainer,
+    TableHead,
+    TableRow,
     TextField,
     Typography
 } from "@mui/material";
 import Grid from '@mui/material/Grid2';
 import {useLocation, useNavigate} from "react-router-dom";
 import {
+    useGetNumberOfParkingLotByVehicleTypeMutation,
     useLicensePlateDetectorMutation,
     usePayMutation,
     useVehicleEntryMutation,
     useVehicleExitMutation,
+    useVehicleGetByLicensePlateMutation,
     useVehicleTypeGetQueryMutation
 } from "../../Stores/Api/service";
 import CircularProgress from '@mui/material/CircularProgress';
@@ -25,6 +33,7 @@ import {getPaymentMethodType} from "../../constants/Format";
 import {PaymentMethod} from "../../constants/PaymentMethod";
 import {useDispatch, useSelector} from "react-redux";
 import {storeSlice} from "../../Stores/Reducer";
+import Paper from "@mui/material/Paper";
 
 export default function Staff() {
     const dispatch = useDispatch();
@@ -51,9 +60,13 @@ export default function Staff() {
     const [vehicleEntry, vehicleEntryResult] = useVehicleEntryMutation();
     const [vehicleExit, vehicleExitResult] = useVehicleExitMutation();
     const [pay, payResult] = usePayMutation();
+    const [vehicleGetByLicense, vehicleGetByLicenseResult] = useVehicleGetByLicensePlateMutation();
+    const [getNumberOfParkingLotByVehicleType, getNumberOfParkingLotByVehicleTypeResult] = useGetNumberOfParkingLotByVehicleTypeMutation();
 
     const [vehicleTypes, setVehicleTypes] = useState([]);
+    const [listNumberOfParkingLotByVehicleType, setListNumberOfParkingLotByVehicleType] = useState([]);
     const [vehicleTypeId, setVehicleTypeId] = useState('');
+    const [disabledSelectVehicleType, setDisabledSelectVehicleType] = useState(false);
     const [licensePlate, setLicensePlate] = useState('');
 
     //Lấy ra danh sách các loại xe
@@ -80,6 +93,16 @@ export default function Staff() {
 
         fetchData();
 
+
+    }, []);
+
+    //Lấy ra thông tin chỗ đỗ của từng loại xe
+    useEffect(() => {
+        const fetchData = async () => {
+            await fetchGetNumberOfParkingLotByVehicleType()
+        };
+
+        fetchData();
 
     }, []);
 
@@ -185,6 +208,7 @@ export default function Staff() {
                     }).unwrap()
                         .then((originalPromiseResult) => {
                             console.log("ListVehicle", originalPromiseResult);
+                            setDisabledSelectVehicleType(false);
 
                             if (originalPromiseResult?.licensePlate != null && originalPromiseResult?.licensePlate != '') {
                                 setLicensePlate(originalPromiseResult.licensePlate);
@@ -203,6 +227,7 @@ export default function Staff() {
 
                             if (originalPromiseResult?.vehicle != null && originalPromiseResult?.vehicle != '') {
                                 setVehicleTypeId(originalPromiseResult.vehicle.vehicleTypeId);
+                                setDisabledSelectVehicleType(true);
                                 setNotification({
                                     openNotification: true,
                                     messageNotification: 'Nhận diện biển số xe thành công, xe đã được đăng kí trong hệ thống.',
@@ -247,6 +272,7 @@ export default function Staff() {
                             messageNotification: `Thông tin xe vào đã được ghi lại vui lòng di chuyển đến vị trí ${originalPromiseResult?.parkingLotCode}.`,
                             severityNotification: "success"
                         });
+                        fetchGetNumberOfParkingLotByVehicleType();
                     } else {
                         setNotification({
                             openNotification: true,
@@ -264,19 +290,19 @@ export default function Staff() {
                     });
                 });
         }
+
     }
 
     const handlevehicleExit = async () => {
-        if (licensePlate == null || licensePlate == '' || vehicleTypeId == null || vehicleTypeId == '') {
+        if (licensePlate == null || licensePlate == '') {
             setNotification({
                 openNotification: true,
-                messageNotification: 'Vui lòng nhập đầy đủ biển số xe và chọn loại xe.',
+                messageNotification: 'Vui lòng nhập biển số xe.',
                 severityNotification: "error"
             });
         } else {
             await vehicleExit({
                 licensePlate,
-                vehicleTypeId,
             }).unwrap()
                 .then((originalPromiseResult) => {
                     console.log("vehicleExit", originalPromiseResult);
@@ -294,6 +320,7 @@ export default function Staff() {
                                 messageNotification: `Số tiền gửi xe đã được thanh toán qua hình thức: ${getPaymentMethodType(data.paymentMethod)}.`,
                                 severityNotification: "success"
                             });
+                            fetchGetNumberOfParkingLotByVehicleType();
                         }
                     } else {
                         setNotification({
@@ -340,6 +367,58 @@ export default function Staff() {
             })
     };
 
+    const fetchVehicleGetByLicense = async (licensePlate) => {
+        await vehicleGetByLicense({
+            licensePlate,
+        }).unwrap()
+            .then((originalPromiseResult) => {
+                console.log(originalPromiseResult);
+                if (originalPromiseResult != null) {
+                    setVehicleTypeId(originalPromiseResult.vehicleTypeId);
+                    setDisabledSelectVehicleType(true);
+                    setNotification({
+                        openNotification: true,
+                        messageNotification: 'Tìm thấy thông tin xe trong hệ thống.',
+                        severityNotification: "success"
+                    });
+                } else {
+                    setNotification({
+                        openNotification: true,
+                        messageNotification: 'Không tìm thấy thông tin xe trong hệ thống.',
+                        severityNotification: "warning"
+                    });
+                    setVehicleTypeId('');
+                }
+
+            })
+            .catch((ex) => {
+                console.log("Exception: ,", ex)
+                setNotification({
+                    openNotification: true,
+                    messageNotification: 'Hệ thống đang bị lỗi vui lòng quay trở lại sau.',
+                    severityNotification: "error"
+                });
+            })
+    }
+
+    const fetchGetNumberOfParkingLotByVehicleType = async () => {
+        await getNumberOfParkingLotByVehicleType({}).unwrap()
+            .then((originalPromiseResult) => {
+                // console.log(originalPromiseResult);
+                if (originalPromiseResult != null) {
+                    setListNumberOfParkingLotByVehicleType(originalPromiseResult);
+                }
+
+            })
+            .catch((ex) => {
+                console.log("Exception: ,", ex)
+                setNotification({
+                    openNotification: true,
+                    messageNotification: 'Hệ thống đang bị lỗi vui lòng quay trở lại sau.',
+                    severityNotification: "error"
+                });
+            })
+    }
 
     const handleVehicleTypeIdChange = (event) => {
         setVehicleTypeId(event.target.value);
@@ -347,6 +426,14 @@ export default function Staff() {
 
     const handleLicensePlateChange = (event) => {
         setLicensePlate(event.target.value);
+        setDisabledSelectVehicleType(false);
+    };
+
+    const handleLicensePlateBlur = async (event) => {
+        if (event.target.value != null && event.target.value !== '') {
+            await fetchVehicleGetByLicense(event.target.value)
+        }
+
     };
 
     const handleCloseNotification = (event, reason) => {
@@ -379,6 +466,32 @@ export default function Staff() {
                 />
             </Grid>
         }
+        <TableContainer
+            component={Paper}
+            sx={{
+                borderRadius: '5px',
+                padding: '10px',
+            }}
+        >
+            <Table>
+                <TableHead>
+                    <TableRow>
+                        {/*<TableCell>Vehicle Type ID</TableCell>*/}
+                        <TableCell>Tên loại xe</TableCell>
+                        <TableCell>Số chỗ đỗ còn trống</TableCell>
+                    </TableRow>
+                </TableHead>
+                <TableBody>
+                    {listNumberOfParkingLotByVehicleType.map((row) => (
+                        <TableRow key={row.vehicleTypeId}>
+                            {/*<TableCell>{row.vehicleTypeId}</TableCell>*/}
+                            <TableCell>{row.vehicleTypeName}</TableCell>
+                            <TableCell>{row.count}</TableCell>
+                        </TableRow>
+                    ))}
+                </TableBody>
+            </Table>
+        </TableContainer>
         <Grid container spacing={3} size={12}
               sx={{
                   width: '100%',
@@ -473,6 +586,7 @@ export default function Staff() {
                             label="Loại xe"
                             // variant="filled"
                             onChange={handleVehicleTypeIdChange}
+                            disabled={disabledSelectVehicleType}
                         >
                             {vehicleTypes.map((type) => (
                                 <MenuItem key={type.id} value={type.id}>
@@ -489,6 +603,7 @@ export default function Staff() {
                         fullWidth
                         value={licensePlate}
                         onChange={handleLicensePlateChange}
+                        onBlur={handleLicensePlateBlur}
                     />
                 </Grid>
 
