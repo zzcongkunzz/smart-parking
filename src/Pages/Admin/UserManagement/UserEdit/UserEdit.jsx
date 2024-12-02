@@ -3,8 +3,13 @@ import {useFormik} from "formik";
 import * as Yup from 'yup';
 import {Alert, Button, MenuItem, Snackbar, TextField} from "@mui/material";
 import {useDispatch, useSelector} from "react-redux";
-import {useAddUserMutation, useGetUserMutation, useUpdateUserMutation} from "../../../../Stores/Api/service";
-import React, {useEffect} from "react";
+import {
+    useAddUserMutation,
+    useCheckEmailExistMutation, useCheckUsernameExistMutation,
+    useGetUserMutation,
+    useUpdateUserMutation
+} from "../../../../Stores/Api/service";
+import React, {useEffect, useState} from "react";
 import {useNavigate, useParams} from "react-router-dom";
 import {ROLE_ADMIN} from "../../../../constants/roles";
 import {formatCurrency} from "../../../../constants/Format";
@@ -32,7 +37,11 @@ export default function UserEdit() {
     const [getUser, getUserResult] = useGetUserMutation();
     const [updateUser, updateUserResult] = useUpdateUserMutation();
     const [addUser, addUserResult] = useAddUserMutation();
+    const [checkEmailExist, checkEmailExistResult] = useCheckEmailExistMutation();
+    const [checkUsernameExist, checkUsernameExistResult] = useCheckUsernameExistMutation();
 
+    const [userEmail, setUserEmail] = useState('');
+    const [userUsername, setUserUsername] = useState('');
 
     const genderOptions = [
         {value: 0, label: 'Nam'},
@@ -130,6 +139,9 @@ export default function UserEdit() {
                             phoneNumber: originalPromiseResult.phoneNumber !== null ? originalPromiseResult.phoneNumber : formik.initialValues.phoneNumber,
                         };
 
+                        setUserEmail(newValues.email);
+                        setUserUsername(newValues.userName);
+
                         // Gán lại giá trị cho formik
                         formik.setValues(newValues);
 
@@ -202,6 +214,64 @@ export default function UserEdit() {
         }
     }
 
+    async function handleCheckEmailExistBlur(e) {
+        formik.handleBlur(e);
+
+        if (!formik.errors.email
+            && formik.values.email != null
+            && formik.values.email !== ''
+            && formik.values.email !== userEmail
+        ) {
+            await checkEmailExist({
+                email: formik.values.email
+            }).unwrap()
+                .then((originalPromiseResult) => {
+                    console.log(originalPromiseResult);
+                    if (Boolean(originalPromiseResult)){
+                        formik.setFieldError("email", "Email này đã tồn tại");
+                    }
+                })
+                .catch((ex) => {
+                    setNotification({
+                        openNotification: true,
+                        messageNotification: 'Oh no lỗi hệ thống rồi.',
+                        severityNotification: "error"
+                    });
+                })
+        }
+
+
+    }
+
+    async function handleCheckUsernameExistBlur(e) {
+        formik.handleBlur(e);
+
+        if (!formik.errors.userName
+            && formik.values.userName != null
+            && formik.values.userName !== ''
+            && formik.values.userName !== userUsername
+        ) {
+            await checkUsernameExist({
+                username: formik.values.userName
+            }).unwrap()
+                .then((originalPromiseResult) => {
+                    console.log(originalPromiseResult);
+                    if (Boolean(originalPromiseResult)){
+                        formik.setFieldError("userName", "UserName này đã tồn tại");
+                    }
+                })
+                .catch((ex) => {
+                    setNotification({
+                        openNotification: true,
+                        messageNotification: 'Oh no lỗi hệ thống rồi.',
+                        severityNotification: "error"
+                    });
+                })
+        }
+
+
+    }
+
     const handleCloseNotification = (event, reason) => {
         if (reason === 'clickaway') {
             return;
@@ -244,7 +314,7 @@ export default function UserEdit() {
                         margin="normal"
                         value={formik.values.email}
                         onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
+                        onBlur={handleCheckEmailExistBlur}
                         error={formik.touched.email && Boolean(formik.errors.email)}
                         helperText={formik.touched.email && formik.errors.email}
                     />
@@ -257,7 +327,7 @@ export default function UserEdit() {
                         margin="normal"
                         value={formik.values.userName}
                         onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
+                        onBlur={handleCheckUsernameExistBlur}
                         error={formik.touched.userName && Boolean(formik.errors.userName)}
                         helperText={formik.touched.userName && formik.errors.userName}
                     />}

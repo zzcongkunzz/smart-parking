@@ -15,13 +15,14 @@ const baseQueryWithReauth = async (args, api, extraOptions) => {
     const store = DecryptStore();
 
     //Thêm ACCESS_TOKEN vào header
+    args.headers = args?.headers ?? {};
     args.headers.Authorization = `Bearer ${store?.ACCESS_TOKEN}`;
     let result = await baseQuery(args, api, extraOptions);
 
     if (result.error && result.error.status === 401) {
 
         const argRTK = {
-            url: `http://localhost:5117/api/authentication/RefreshJwtToken`,
+            url: `${baseUrl}/api/authentication/RefreshJwtToken`,
             method: "POST",
             headers: {
                 accept: "application/json",
@@ -105,6 +106,33 @@ export const smartParkingApi = createApi({
                 };
             },
         }),
+        CheckEmailExist: build.mutation({
+            query: ({  email }) => {
+                return {
+                    url: `${baseUrl}/api/authentication/CheckEmailExist`,
+                    method: "POST",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify(email),
+                };
+            },
+        }),
+        CheckUsernameExist: build.mutation({
+            query: ({  username }) => {
+                return {
+                    url: `${baseUrl}/api/authentication/CheckUsernameExist`,
+                    method: "POST",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify(username),
+                };
+            },
+        }),
+
         // User
         getUser: build.mutation({
             query: ({ id}) => {
@@ -318,6 +346,18 @@ export const smartParkingApi = createApi({
                 };
             },
         }),
+        vehicleGetByLicensePlate: build.mutation({
+            query: ({ licensePlate }) => {
+                return {
+                    url: `${baseUrl}/api/vehicle/get-vehicle-by-license-plate?licensePlate=${licensePlate}`,
+                    method: "GET",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                };
+            },
+        }),
         // VehicleType
         VehicleTypeCreate: build.mutation({
             query: ({ data }) => {
@@ -367,6 +407,70 @@ export const smartParkingApi = createApi({
                         "Content-Type": "application/json",
                     },
                     body: parameters
+                };
+            },
+        }),
+        // ParkingLot
+        ParkingLotCreate: build.mutation({
+            query: ({ data }) => {
+                return {
+                    url: `${baseUrl}/api/parking-lot/create`,
+                    method: "POST",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: data
+                };
+            },
+        }),
+        ParkingLotUpdate: build.mutation({
+            query: ({ data }) => {
+                return {
+                    url: `${baseUrl}/api/parking-lot/update`,
+                    method: "PUT",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: data
+                };
+            },
+        }),
+        ParkingLotDelete: build.mutation({
+            query: ({ id }) => {
+                return {
+                    url: `${baseUrl}/api/parking-lot/delete/${id}`,
+                    method: "DELETE",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                };
+            },
+        }),
+        ParkingLotGetQuery: build.mutation({
+            query: ({ parameters }) => {
+                return {
+                    url: `${baseUrl}/api/parking-lot/get-query`,
+                    method: "POST",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: parameters
+                };
+            },
+        }),
+        GetNumberOfParkingLotByVehicleType: build.mutation({
+            query: () => {
+                return {
+                    url: `${baseUrl}/api/parking-lot/get-number-of-parking-lot-by-vehicle-type`,
+                    method: "GET",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
                 };
             },
         }),
@@ -533,7 +637,7 @@ export const smartParkingApi = createApi({
             },
         }),
         vehicleExit: build.mutation({
-            query: ({ licensePlate, vehicleTypeId }) => {
+            query: ({ licensePlate}) => {
                 return {
                     url: `${baseUrl}/api/vehicle-entry-and-exit/vehicle-exit`,
                     method: "POST",
@@ -543,7 +647,6 @@ export const smartParkingApi = createApi({
                     },
                     body: {
                         licensePlate,
-                        vehicleTypeId
                     }
                 };
             },
@@ -585,6 +688,8 @@ export const {
     useLoginMutation,
     useRegisterMutation,
     useForgotPasswordMutation,
+    useCheckUsernameExistMutation,
+    useCheckEmailExistMutation,
 
     // User
     useGetUserMutation,
@@ -607,12 +712,20 @@ export const {
     useVehicleUpdateMutation,
     useVehicleDeleteMutation,
     useVehicleGetQueryMutation,
+    useVehicleGetByLicensePlateMutation,
 
     // VehicleType
     useVehicleTypeCreateMutation,
     useVehicleTypeUpdateMutation,
     useVehicleTypeDeleteMutation,
     useVehicleTypeGetQueryMutation,
+
+    // ParkingLot
+    useParkingLotCreateMutation,
+    useParkingLotUpdateMutation,
+    useParkingLotDeleteMutation,
+    useParkingLotGetQueryMutation,
+    useGetNumberOfParkingLotByVehicleTypeMutation,
 
     // MonthlyTicket
     useMonthlyTicketCreateMutation,

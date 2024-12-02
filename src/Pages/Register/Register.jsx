@@ -5,7 +5,13 @@ import {useDispatch} from "react-redux";
 import {useNavigate} from "react-router-dom";
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
-import {useLoginMutation, useRegisterMutation} from "../../Stores/Api/service";
+import {
+    useCheckEmailExistMutation,
+    useCheckUsernameExistMutation,
+    useLoginMutation,
+    useRegisterMutation
+} from "../../Stores/Api/service";
+import {formatCurrency} from "../../constants/Format";
 
 export default function Register() {
     const dispatch = useDispatch();
@@ -20,6 +26,8 @@ export default function Register() {
 
     // API
     const [register, registerResult] = useRegisterMutation();
+    const [checkEmailExist, checkEmailExistResult] = useCheckEmailExistMutation();
+    const [checkUsernameExist, checkUsernameExistResult] = useCheckUsernameExistMutation();
 
     const formik = useFormik({
         initialValues: {
@@ -93,6 +101,56 @@ export default function Register() {
             })
     };
 
+    async function handleCheckEmailExistBlur(e) {
+        formik.handleBlur(e);
+
+        if (!formik.errors.email && formik.values.email != null && formik.values.email !== '') {
+            await checkEmailExist({
+                email: formik.values.email
+            }).unwrap()
+                .then((originalPromiseResult) => {
+                    console.log(originalPromiseResult);
+                    if (Boolean(originalPromiseResult)){
+                        formik.setFieldError("email", "Email này đã tồn tại");
+                    }
+                })
+                .catch((ex) => {
+                    setNotification({
+                        openNotification: true,
+                        messageNotification: 'Oh no lỗi hệ thống rồi.',
+                        severityNotification: "error"
+                    });
+                })
+        }
+
+
+    }
+
+    async function handleCheckUsernameExistBlur(e) {
+        formik.handleBlur(e);
+
+        if (!formik.errors.userName && formik.values.userName != null && formik.values.userName !== '') {
+            await checkUsernameExist({
+                username: formik.values.userName
+            }).unwrap()
+                .then((originalPromiseResult) => {
+                    console.log(originalPromiseResult);
+                    if (Boolean(originalPromiseResult)){
+                        formik.setFieldError("userName", "UserName này đã tồn tại");
+                    }
+                })
+                .catch((ex) => {
+                    setNotification({
+                        openNotification: true,
+                        messageNotification: 'Oh no lỗi hệ thống rồi.',
+                        severityNotification: "error"
+                    });
+                })
+        }
+
+
+    }
+
     const handleCloseNotification = (event, reason) => {
         if (reason === 'clickaway') {
             return;
@@ -136,19 +194,19 @@ export default function Register() {
             />
 
             <TextField
-                label="Email"
-                variant="outlined"
-                fullWidth
-                margin="normal"
-                id="email"
-                name="email"
-                value={formik.values.email}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                error={formik.touched.email && Boolean(formik.errors.email)}
-                helperText={formik.touched.email && formik.errors.email}
-                autoComplete="email"
-            />
+            label="Email"
+            variant="outlined"
+            fullWidth
+            margin="normal"
+            id="email"
+            name="email"
+            value={formik.values.email}
+            onChange={formik.handleChange}
+            onBlur={handleCheckEmailExistBlur}
+            error={formik.touched.email && Boolean(formik.errors.email)}
+            helperText={formik.touched.email && formik.errors.email}
+            autoComplete="email"
+        />
 
             <TextField
                 label="Tên đăng nhập"
@@ -159,7 +217,7 @@ export default function Register() {
                 name="userName"
                 value={formik.values.userName}
                 onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
+                onBlur={handleCheckUsernameExistBlur}
                 error={formik.touched.userName && Boolean(formik.errors.userName)}
                 helperText={formik.touched.userName && formik.errors.userName}
                 autoComplete="username"
