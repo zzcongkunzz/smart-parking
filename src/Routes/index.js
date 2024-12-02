@@ -22,6 +22,12 @@ import TransactionHistoryManagement
 import TransactionHistoryEdit
     from "../Pages/Admin/UserManagement/UserManagementDetail/TransactionHistoryManagement/TransactionHistoryEdit/TransactionHistoryEdit";
 import ReportManagement from "../Pages/Admin/ReportManagement/ReportManagement";
+import VehicleType from "../Pages/Admin/VehicleType/VehicleType";
+import VehicleTypeEdit from "../Pages/Admin/VehicleType/VehicleTypeEdit/VehicleTypeEdit";
+import ParkingLot from "../Pages/Admin/ParkingLot/ParkingLot";
+import ParkingTicket from "../Pages/Admin/ParkingTicket/ParkingTicket";
+import ParkingHistory from "../Pages/Admin/ParkingHistory/ParkingHistory";
+import ParkingLotEdit from "../Pages/Admin/ParkingLot/ParkingLotEdit/ParkingLotEdit";
 
 
 const publicRouter = [
@@ -154,7 +160,66 @@ const adminRouter = [
             </LoginAdminLayout>
         ))()
     },
-
+    {
+        path: '/VehicleType',
+        element: (() => (
+            <LoginAdminLayout
+                title={'Quản lý loại xe'}
+            >
+                <VehicleType></VehicleType>
+            </LoginAdminLayout>
+        ))()
+    },
+    {
+        path: '/VehicleType/:id',
+        element: (() => (
+            <LoginAdminLayout
+                title={'Thêm mới hoặc sửa loại xe'}
+            >
+                <VehicleTypeEdit></VehicleTypeEdit>
+            </LoginAdminLayout>
+        ))()
+    },
+    {
+        path: '/ParkingLot',
+        element: (() => (
+            <LoginAdminLayout
+                title={'Quản lý chỗ đỗ xe'}
+            >
+                <ParkingLot></ParkingLot>
+            </LoginAdminLayout>
+        ))()
+    },
+    {
+        path: '/ParkingLot/:id',
+        element: (() => (
+            <LoginAdminLayout
+                title={'Thêm mới hoặc sửa chỗ đỗ xe'}
+            >
+                <ParkingLotEdit></ParkingLotEdit>
+            </LoginAdminLayout>
+        ))()
+    },
+    {
+        path: '/ParkingTicket',
+        element: (() => (
+            <LoginAdminLayout
+                title={'Quản lý vé xe'}
+            >
+                <ParkingTicket></ParkingTicket>
+            </LoginAdminLayout>
+        ))()
+    },
+    {
+        path: '/ParkingHistory',
+        element: (() => (
+            <LoginAdminLayout
+                title={'Quản lý lịch sử gửi xe'}
+            >
+                <ParkingHistory></ParkingHistory>
+            </LoginAdminLayout>
+        ))()
+    },
 ];
 
 const staffRouter = [

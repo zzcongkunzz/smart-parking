@@ -5,12 +5,13 @@ import Footer from "../../Components/Footer/Footer";
 import React from "react";
 import SidebarCustom from "../../Components/SidebarCustom/SidebarCustom";
 import Grid from "@mui/material/Grid2";
+import {viVN} from "@mui/material/locale";
 
 const darkTheme = createTheme({
     palette: {
         mode: 'dark', // Chế độ tối
     },
-});
+}, viVN);
 
 export default function LoginAdminLayout({title, children}) {
     return (<>

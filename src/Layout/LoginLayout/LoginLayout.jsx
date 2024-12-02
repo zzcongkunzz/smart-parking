@@ -3,12 +3,13 @@ import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
 import {Box, createTheme, ThemeProvider} from "@mui/material";
 import React from "react";
+import {viVN} from "@mui/material/locale";
 
 const darkTheme = createTheme({
     palette: {
         mode: 'dark', // Chế độ tối
     },
-});
+}, viVN);
 
 export default function LoginLayout({title, children}) {
     return (<>

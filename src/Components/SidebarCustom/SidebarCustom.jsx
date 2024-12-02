@@ -28,16 +28,24 @@ export default function SidebarCustom() {
                 >
                     <ListItemText primary="Quản lý tài khoản" />
                 </ListItemButton>
-                <ListItemButton>
+                <ListItemButton
+                    onClick={() => {navigate("/VehicleType")}}
+                >
                     <ListItemText primary="Quản lý loại xe" />
                 </ListItemButton>
-                <ListItemButton>
+                <ListItemButton
+                    onClick={() => {navigate("/ParkingLot")}}
+                >
                     <ListItemText primary="Quản lý chỗ đỗ xe" />
                 </ListItemButton>
-                <ListItemButton>
+                <ListItemButton
+                    onClick={() => {navigate("/ParkingTicket")}}
+                >
                     <ListItemText primary="Quản lý vé xe" />
                 </ListItemButton>
-                <ListItemButton>
+                <ListItemButton
+                    onClick={() => {navigate("/ParkingHistory")}}
+                >
                     <ListItemText primary="Quản lý lịch sử gửi xe xe" />
                 </ListItemButton>
                 <ListItemButton
