@@ -83,8 +83,8 @@ export default function ParkingLot() {
                 const status = params.row.status;
                 const label = status === 0 ? 'Trống' : 'Đang sử dụng';
                 return (status === 0 ?
-                        <Chip label={label} color="success" variant="outlined"/> :
-                        <Chip label={label} color="warning" variant="outlined"/>
+                        <center><Chip label={label} color="success" variant="outlined"/></center>  :
+                        <center><Chip label={label} color="warning" variant="outlined"/></center>
                 )
             },
         },
@@ -281,7 +281,7 @@ export default function ParkingLot() {
                         id="Id"
                         name="Id"
                         label="ID"
-                        variant="outlined"
+                        variant="filled"
                         sx={{width: '23%'}}
                         value={formik.values.Id}
                         onChange={formik.handleChange}
@@ -295,7 +295,7 @@ export default function ParkingLot() {
                         id="ParkingLotCode"
                         name="ParkingLotCode"
                         label="Mã bãi đỗ xe"
-                        variant="outlined"
+                        variant="filled"
                         sx={{width: '23%'}}
                         value={formik.values.ParkingLotCode}
                         onChange={formik.handleChange}
@@ -314,6 +314,7 @@ export default function ParkingLot() {
                             labelId="VehicleTypeId-label"
                             id="VehicleTypeId"
                             name="VehicleTypeId"
+                            variant="filled"
                             value={formik.values.VehicleTypeId}
                             onChange={formik.handleChange}
                             onBlur={formik.handleBlur}
@@ -340,6 +341,7 @@ export default function ParkingLot() {
                             labelId="Status-label"
                             id="Status"
                             name="Status"
+                            variant="filled"
                             value={formik.values.Status}
                             onChange={formik.handleChange}
                             onBlur={formik.handleBlur}

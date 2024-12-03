@@ -224,7 +224,7 @@ export default function ParkingLotEdit() {
                         id="parkingLotCode"
                         name="parkingLotCode"
                         label="Mã bãi đỗ xe"
-                        variant="outlined"
+                        variant="filled"
                          sx={{width: '24%'}}
                         value={formik.values.parkingLotCode}
                         onChange={formik.handleChange}
@@ -246,6 +246,7 @@ export default function ParkingLotEdit() {
                             value={formik.values.vehicleTypeId}
                             onChange={formik.handleChange}
                             onBlur={formik.handleBlur}
+                            variant="filled"
                         >
                             {vehicleTypes.map((type) => (
                                 <MenuItem key={type.id} value={type.id}>
@@ -263,7 +264,7 @@ export default function ParkingLotEdit() {
                         id="description"
                         name="description"
                         label="Mô tả"
-                        variant="outlined"
+                        variant="filled"
                         sx={{width: '24%'}}
                         multiline
                         value={formik.values.description}
@@ -283,6 +284,7 @@ export default function ParkingLotEdit() {
                             labelId="status-label"
                             id="status"
                             name="status"
+                            variant="filled"
                             value={formik.values.status}
                             onChange={formik.handleChange}
                             onBlur={formik.handleBlur}
