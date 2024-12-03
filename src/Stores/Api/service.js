@@ -604,6 +604,59 @@ export const smartParkingApi = createApi({
             },
         }),
 
+        // ParkingHistory
+        parkingHistoryCreate: build.mutation({
+            query: ({ data }) => {
+                return {
+                    url: `${baseUrl}/api/parking-history/create`,
+                    method: "POST",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: data
+                };
+            },
+        }),
+        parkingHistoryUpdate: build.mutation({
+            query: ({ data }) => {
+                return {
+                    url: `${baseUrl}/api/parking-history/update`,
+                    method: "PUT",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: data
+                };
+            },
+        }),
+        parkingHistoryDelete: build.mutation({
+            query: ({ id }) => {
+                return {
+                    url: `${baseUrl}/api/parking-history/delete/${id}`,
+                    method: "DELETE",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                };
+            },
+        }),
+        parkingHistoryGetQuery: build.mutation({
+            query: ({ parameters }) => {
+                return {
+                    url: `${baseUrl}/api/parking-history/get-query`,
+                    method: "POST",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: parameters
+                };
+            },
+        }),
+
         // VehicleEntryAndExit
         licensePlateDetector: build.mutation({
             query: ({ image }) => {
@@ -740,6 +793,12 @@ export const {
     useParkingTicketDeleteMutation,
     useParkingTicketDeleteByLicensePlateMutation,
     useParkingTicketGetQueryMutation,
+
+    // ParkingHistory
+    useParkingHistoryCreateMutation,
+    useParkingHistoryUpdateMutation,
+    useParkingHistoryDeleteMutation,
+    useParkingHistoryGetQueryMutation,
 
     // VehicleEntryAndExit
     useLicensePlateDetectorMutation,
