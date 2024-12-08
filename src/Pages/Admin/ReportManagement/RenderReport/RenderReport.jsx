@@ -47,7 +47,7 @@ export default function RenderReport({month, year}) {
 
     const printReport = () => {
         const options = {
-            filename: 'report.pdf',
+            filename: `Báo cáo thống kê.pdf`,
             html2canvas: { scale: 4 },
             jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
         };

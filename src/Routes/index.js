@@ -28,6 +28,7 @@ import ParkingLot from "../Pages/Admin/ParkingLot/ParkingLot";
 import ParkingTicket from "../Pages/Admin/ParkingTicket/ParkingTicket";
 import ParkingHistory from "../Pages/Admin/ParkingHistory/ParkingHistory";
 import ParkingLotEdit from "../Pages/Admin/ParkingLot/ParkingLotEdit/ParkingLotEdit";
+import PrintParkingTicket from "../Pages/Staff/PrintParkingTicket/PrintParkingTicket";
 
 
 const publicRouter = [
@@ -260,6 +261,16 @@ const staffRouter = [
                 title={'Thanh toán phí gửi xe'}
             >
                 <StaffParkingFee></StaffParkingFee>
+            </LoginLayout>
+        ))()
+    },
+    {
+        path: '/printParkingTicket/:id',
+        element: (() => (
+            <LoginLayout
+                title={'Thông tin vé gửi xe'}
+            >
+                <PrintParkingTicket></PrintParkingTicket>
             </LoginLayout>
         ))()
     },

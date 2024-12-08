@@ -273,6 +273,9 @@ export default function Staff() {
                             severityNotification: "success"
                         });
                         fetchGetNumberOfParkingLotByVehicleType();
+                        setVehicleTypeId('');
+                        setLicensePlate('');
+                        window.open(`http://localhost:3000/printParkingTicket/${originalPromiseResult.id}`, '_blank');
                     } else {
                         setNotification({
                             openNotification: true,
@@ -321,6 +324,8 @@ export default function Staff() {
                                 severityNotification: "success"
                             });
                             fetchGetNumberOfParkingLotByVehicleType();
+                            setVehicleTypeId('');
+                            setLicensePlate('');
                         }
                     } else {
                         setNotification({

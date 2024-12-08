@@ -144,8 +144,8 @@ export default function ParkingHistory(){
             pageSize: pageSize,
             includeProperties: 'User',
             filter: filter,
-            orderBy: '',
-            sortDirection: '',
+            orderBy: 'ExitTime',
+            sortDirection: 'DESC',
         });
     }, [paginationModel, filter]);
 
