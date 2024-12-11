@@ -1,6 +1,6 @@
 import './App.css';
 import {Navigate, Route, Routes} from "react-router-dom";
-import {adminRouter, customerRouter, publicRouter, staffRouter} from "./Routes";
+import {adminRouter, authenticationRouter, customerRouter, publicRouter, staffRouter} from "./Routes";
 import {useDispatch, useSelector} from "react-redux";
 import {ROLE_ADMIN, ROLE_CUSTOMER, ROLE_STAFF, ROLE_USER} from "./constants/roles";
 import {storeSlice} from "./Stores/Reducer";
@@ -27,7 +27,7 @@ function App() {
         dispatch(storeSlice.actions.logout());
         return (
             <Routes>
-                {renderRoutes(publicRouter)}
+                {renderRoutes(authenticationRouter)}
 
                 {/* Điều hướng người dùng đến /login nếu không có token */}
                 <Route path="*" element={<Navigate to="/login" replace />} />

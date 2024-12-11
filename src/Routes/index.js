@@ -30,8 +30,7 @@ import ParkingHistory from "../Pages/Admin/ParkingHistory/ParkingHistory";
 import ParkingLotEdit from "../Pages/Admin/ParkingLot/ParkingLotEdit/ParkingLotEdit";
 import PrintParkingTicket from "../Pages/Staff/PrintParkingTicket/PrintParkingTicket";
 
-
-const publicRouter = [
+const authenticationRouter = [
     {
         path: '/login',
         element: (() => (
@@ -62,6 +61,9 @@ const publicRouter = [
             </LoginAndRegisterLayout>
         ))()
     },
+]
+
+const publicRouter = [
     {
         path: '/logOut',
         element: (() => (
@@ -339,4 +341,4 @@ const customerRouter = [
     },
 ];
 
-export {publicRouter, adminRouter, staffRouter, customerRouter}
+export {authenticationRouter, publicRouter, adminRouter, staffRouter, customerRouter}
