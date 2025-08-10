@@ -538,7 +538,19 @@ export const smartParkingApi = createApi({
                 };
             },
         }),
-
+        monthlyTicketExtension: build.mutation({
+            query: ({ id }) => {
+                return {
+                    url: `${baseUrl}/api/monthly-ticket/extension-monthlyticket`,
+                    method: "POST",
+                    headers: {
+                        accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify(id),
+                };
+            },
+        }),
         // ParkingTicket
         parkingTicketCreate: build.mutation({
             query: ({ data }) => {
@@ -786,6 +798,7 @@ export const {
     useMonthlyTicketDeleteMutation,
     useMonthlyTicketGetQueryMutation,
     useGetMonthlyTicketOfVehicleMutation,
+    useMonthlyTicketExtensionMutation,
 
     // ParkingTicket
     useParkingTicketCreateMutation,

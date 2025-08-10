@@ -14,7 +14,7 @@ import {
 } from "@mui/material";
 import {
     useCalculateParkingFeeMutation,
-    useGetMonthlyTicketOfVehicleMutation, useMonthlyTicketCreateMutation,
+    useGetMonthlyTicketOfVehicleMutation, useMonthlyTicketCreateMutation, useMonthlyTicketExtensionMutation,
     useParkingTicketGetQueryMutation, useVehicleDeleteMutation
 } from "../../../../Stores/Api/service";
 import {formatCurrency, formatTime, getParkingTicketType} from "../../../../constants/Format";
@@ -54,6 +54,7 @@ export default function VehicleInformation({data}) {
     const [parkingTicketGetQuery, parkingTicketGetQueryResult] = useParkingTicketGetQueryMutation();
     const [calculateParkingFee, calculateParkingFeeResult] = useCalculateParkingFeeMutation();
     const [monthlyTicketCreate, monthlyTicketCreateResult] = useMonthlyTicketCreateMutation();
+    const [monthlyTicketExtension, monthlyTicketExtensionResult] = useMonthlyTicketExtensionMutation();
 
 
     //Lấy ra thông tin vé gửi xe
@@ -125,6 +126,52 @@ export default function VehicleInformation({data}) {
                 });
             })
     }
+    async function fetchMonthlyTicketExtension(id) {
+        if (data?.vehicleType.monthlyParkingFee > userbalance){
+            setNotification({
+                openNotification: true,
+                messageNotification: 'Số dư tài khoản không đủ vui lòng nạp thêm.',
+                severityNotification: "error"
+            });
+            return;
+        }
+
+        await monthlyTicketExtension({
+            id
+        }).unwrap()
+            .then((originalPromiseResult) => {
+                console.log(originalPromiseResult);
+                setMonthlyTicket(originalPromiseResult)
+                if (!!originalPromiseResult) {
+
+                    dispatch(storeSlice.actions.paymentSuccess(userbalance - data?.vehicleType.monthlyParkingFee));
+                    setNotification({
+                        openNotification: true,
+                        messageNotification: 'Gia hạn vé tháng thành công.',
+                        severityNotification: "success"
+                    });
+                }
+                else {
+                    setNotification({
+                        openNotification: true,
+                        messageNotification: 'Gia hạnvé tháng thất bại.',
+                        severityNotification: "error"
+                    });
+                }
+                setOpenDialogMonthlyTicket(false);
+            })
+            .catch((ex) => {
+                console.log(ex);
+                setNotification({
+                    openNotification: true,
+                    messageNotification: 'Đăng kí vé tháng thất bại.',
+                    severityNotification: "error"
+                });
+                setMonthlyTicket(null)
+            })
+    }
+
+
     async function fetchMonthlyTicketCreate() {
         if (totalAmount > userbalance){
             setNotification({
@@ -178,6 +225,7 @@ export default function VehicleInformation({data}) {
                 setMonthlyTicket(null)
             })
     }
+
     async function fetchParkingTicketGetQuery() {
         await parkingTicketGetQuery({
             parameters: {
@@ -269,6 +317,13 @@ export default function VehicleInformation({data}) {
     }
 
     const handleOpenDialogMonthlyTicket = () => setOpenDialogMonthlyTicket(true);
+
+    const handleExtensionMonthlyTicket = async () => {
+        if (monthlyTicket != null && monthlyTicket?.id != null) {
+            await fetchMonthlyTicketExtension(monthlyTicket?.id);
+        }
+    };
+
     const handleCloseDialogMonthlyTicket = () => {
         setOpenDialogMonthlyTicket(false);
         setMonths(1);
@@ -421,6 +476,9 @@ export default function VehicleInformation({data}) {
                     </Typography>
                 </DialogContent>
                 <DialogActions>
+                    <Button onClick={handleExtensionMonthlyTicket} color="primary">
+                        Gia hạn vé tháng
+                    </Button>
                     <Button onClick={handleCloseDialogMonthlyTicket} color="primary">
                         Đóng
                     </Button>
